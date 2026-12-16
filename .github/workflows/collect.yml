@@ -1,0 +1,37 @@
+name: Сбор трендов
+
+# Запускается вручную кнопкой «Run workflow».
+# Расписание (cron) добавим на этапе полной автоматизации.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Забрать код репозитория
+        uses: actions/checkout@v4
+
+      - name: Настроить Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Установить зависимости
+        run: pip install -r requirements.txt
+
+      - name: Собрать кандидатов дня
+        run: python collect_trends.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_API_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Сохранить данные в репозиторий
+        run: |
+          git config user.name "github-dnya-bot"
+          git config user.email "actions@github.com"
+          git add data/ || true
+          git diff --cached --quiet || (git commit -m "данные: кандидаты $(date +%F)" && git push)
