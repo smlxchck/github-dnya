@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       repo:
-        description: "Проект для черновика (owner/name). Пусто — автопилот: топ по звёздам"
+        description: "Один проект (owner/name). Пусто — автопилот: по посту на каждую рубрику"
         required: false
         default: ""
 
@@ -34,7 +34,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_API_TOKEN || secrets.GITHUB_TOKEN }}
 
-      - name: Сгенерировать черновик поста
+      - name: Сгенерировать черновики постов (по рубрикам)
         run: |
           if [ -n "${{ inputs.repo }}" ]; then
             python generate_draft.py --repo "${{ inputs.repo }}"
