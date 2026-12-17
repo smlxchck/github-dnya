@@ -1,0 +1,78 @@
+name: Бот редактора
+
+# Этап 5 конвейера: публикация постов по нажатию кнопки в личке.
+#
+# По расписанию — каждые 10 минут — подхватывает нажатия кнопок
+# «Опубликовать» / «Пропустить», сделанные после того, как шаг
+# «Сбор трендов» закрыл своё окно ожидания. Вручную можно:
+#   catchup — разобрать накопленные нажатия прямо сейчас;
+#   notify  — повторно прислать нерешённые черновики в личку;
+#   whoami  — узнать свой chat_id (один раз, при настройке).
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Что сделать"
+        type: choice
+        options:
+          - catchup
+          - notify
+          - whoami
+        default: catchup
+  schedule:
+    - cron: "*/10 * * * *"
+
+permissions:
+  contents: write
+
+# Не даём боту работать параллельно с самим собой и с «Сбором трендов»
+# (иначе Telegram отвечает 409 на одновременный опрос):
+concurrency:
+  group: editor-bot
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Забрать код репозитория
+        uses: actions/checkout@v4
+
+      - name: Настроить Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Установить зависимости
+        run: pip install -r requirements.txt
+
+      - name: Определить режим
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "MODE=catchup" >> $GITHUB_ENV
+          else
+            echo "MODE=${{ inputs.action }}" >> $GITHUB_ENV
+          fi
+
+      - name: Запустить бота
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          OWNER_CHAT_ID: ${{ secrets.OWNER_CHAT_ID }}
+          CHANNEL_ID: ${{ vars.CHANNEL_ID }}
+        run: |
+          if [ "$MODE" = "notify" ]; then
+            python publish_bot.py notify --wait 600 --force
+          else
+            python publish_bot.py "$MODE"
+          fi
+
+      # Журнал решений (posted_log.json) и смещение бота (bot_state.json)
+      # сохраняем в репозиторий — это защита от повторов и «память» бота.
+      - name: Сохранить журнал решений
+        run: |
+          git config user.name "github-dnya-bot"
+          git config user.email "actions@github.com"
+          git add data/ || true
+          git diff --cached --quiet || (git commit -m "журнал: решения редактора $(date +%F)" && git push)
