@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-17T18:11:38",
+    "generated_at": "2026-12-17T18:24:04",
     "params": {
       "days_window": 7,
       "min_stars": 50,
@@ -21,7 +21,7 @@
       "url": "https://github.com/walidboulanouar/freefall",
       "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "language": "Python",
-      "stars": 24639,
+      "stars": 24690,
       "topics": [
         "ai-agent",
         "claude",
@@ -53,7 +53,7 @@
       "url": "https://github.com/saadkamal/opensky",
       "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
       "language": "JavaScript",
-      "stars": 4545,
+      "stars": 4554,
       "topics": [
         "ai-agent",
         "chatgpt",
@@ -87,7 +87,7 @@
       "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
       "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
       "language": "Python",
-      "stars": 3719,
+      "stars": 3721,
       "topics": [
         "llama-cpp",
         "local-ai",
@@ -131,7 +131,7 @@
       "url": "https://github.com/lostfnm/hotd0g",
       "description": null,
       "language": "Objective-C",
-      "stars": 2287,
+      "stars": 2288,
       "topics": [],
       "homepage": null,
       "created_at": "2026-12-11T20:58:48Z",
@@ -157,7 +157,7 @@
       "url": "https://github.com/lymvista/DeskDive",
       "description": "Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
       "language": "Rust",
-      "stars": 2072,
+      "stars": 2080,
       "topics": [
         "codex",
         "computer-use",
@@ -189,7 +189,7 @@
       "url": "https://github.com/azakhary/humanoit",
       "description": "Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.",
       "language": "JavaScript",
-      "stars": 1481,
+      "stars": 1484,
       "topics": [],
       "homepage": "https://humanoit.dev",
       "created_at": "2026-12-15T16:09:30Z",
@@ -202,7 +202,7 @@
       "url": "https://github.com/SirilLM/siri-llm",
       "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
       "language": "JavaScript",
-      "stars": 1429,
+      "stars": 1435,
       "topics": [],
       "homepage": "https://github.com/SirilLM/siri-llm",
       "created_at": "2026-12-16T14:01:50Z",
@@ -289,7 +289,7 @@
       "url": "https://github.com/nexu-io/opentv",
       "description": "🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view & $100K dramas on ReelShort, DramaBox, ShortMax, PineDrama, 红果 & TikTok.",
       "language": "TypeScript",
-      "stars": 955,
+      "stars": 959,
       "topics": [
         "agent-skills",
         "ai-agents",
@@ -348,7 +348,7 @@
       "url": "https://github.com/SamG-Coder/ProcThreeTree",
       "description": null,
       "language": "JavaScript",
-      "stars": 866,
+      "stars": 867,
       "topics": [],
       "homepage": null,
       "created_at": "2026-12-11T20:35:36Z",
@@ -421,7 +421,7 @@
       "url": "https://github.com/Exploit-Garbage/Plumb",
       "description": "Autonomous multi-agent 0-day vulnerability research system for closed-source, self-hosted software — real deployment, live RCE verification, and full reasoning traces.",
       "language": "Python",
-      "stars": 804,
+      "stars": 806,
       "topics": [
         "0day",
         "ai-security",
@@ -489,7 +489,7 @@
       "url": "https://github.com/IdentityCop/car-negotiation-skill",
       "description": null,
       "language": null,
-      "stars": 660,
+      "stars": 661,
       "topics": [],
       "homepage": null,
       "created_at": "2026-12-15T00:43:49Z",
@@ -502,7 +502,7 @@
       "url": "https://github.com/naklecha/caramel-2",
       "description": "Caramel-2, a voice model that runs on your MacBook",
       "language": "Python",
-      "stars": 639,
+      "stars": 643,
       "topics": [],
       "homepage": "",
       "created_at": "2026-12-16T01:37:29Z",
@@ -515,7 +515,7 @@
       "url": "https://github.com/flowith-ai/awesome-gpt-6.3-astra",
       "description": "2,908 things people made with GPT-6.3 Astra on X, with covers, MP4s and how they were made, plus 46 resources. Updated as new works appear. Agents can search it with the included skill.",
       "language": "JavaScript",
-      "stars": 597,
+      "stars": 599,
       "topics": [
         "agent-skills",
         "ai-video",
@@ -564,7 +564,7 @@
       "url": "https://github.com/xzx34/PaperDraw",
       "description": "PaperDraw is a harness for drawing the figures and tables of research papers, operated by agents such as Claude Code and Codex",
       "language": "Python",
-      "stars": 561,
+      "stars": 568,
       "topics": [],
       "homepage": "",
       "created_at": "2026-12-16T21:50:17Z",
@@ -590,7 +590,7 @@
       "url": "https://github.com/VGLALALA/vodka-rdna",
       "description": "VODKA, the Xbox Series compatibility layer, made to run on AMD Radeon cards. A fork of skuza-oss/vodka; early, tested on an RX 7900 XTX.",
       "language": "Rust",
-      "stars": 538,
+      "stars": 539,
       "topics": [],
       "homepage": null,
       "created_at": "2026-12-11T18:28:51Z",
@@ -603,7 +603,7 @@
       "url": "https://github.com/icodehq/icode-dive",
       "description": "Open-source alternative to OpenAI Skydive: voice-first, local-first computer-use harness with agent voice for Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, Cline, Amp, Qwen Code, Goose, OpenCode and Pi.",
       "language": "Go",
-      "stars": 535,
+      "stars": 536,
       "topics": [
         "chatgpt",
         "claude-code",
@@ -637,7 +637,7 @@
       "url": "https://github.com/TiElixir/blender-anything",
       "description": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
       "language": "Python",
-      "stars": 529,
+      "stars": 531,
       "topics": [
         "3d-reconstruction",
         "agent-skills",
@@ -691,7 +691,7 @@
       "url": "https://github.com/museaigen/awesome-muse-prompts",
       "description": "Curated Muse Image & Muse Video AI prompts with visual previews, sources, structured JSON dataset, and one-click online generation.",
       "language": null,
-      "stars": 476,
+      "stars": 477,
       "topics": [
         "ai-image-prompts",
         "ai-video-prompts",
@@ -743,7 +743,7 @@
       "url": "https://github.com/os6/nocamera",
       "description": "read the color of anything you hold to your macbook's screen, with the camera off",
       "language": "Swift",
-      "stars": 445,
+      "stars": 446,
       "topics": [
         "color",
         "light-sensor",
@@ -839,7 +839,7 @@
       "url": "https://github.com/IA-pour-adultes/ai-best-video-tool",
       "description": "Create hot AI photos and videos without all the annoying limits. Realistic results, fast generation, and millions already using it daily. Try now and grab your free credits - https://tinyurl.com/ai-hot-git",
       "language": null,
-      "stars": 421,
+      "stars": 425,
       "topics": [
         "uncensored-ai-image-video-generator"
       ],
@@ -946,6 +946,19 @@
       "reason": "ИИ-тематика"
     },
     {
+      "full_name": "ycnaFancy/dshlauncher",
+      "url": "https://github.com/ycnaFancy/dshlauncher",
+      "description": null,
+      "language": "C#",
+      "stars": 365,
+      "topics": [],
+      "homepage": null,
+      "created_at": "2026-12-11T12:37:53Z",
+      "rubric": "candidate",
+      "rubric_label": "Нужна проверка",
+      "reason": "категория неочевидна — решить при редактуре"
+    },
+    {
       "full_name": "ampm801031-ux/ninebot-tft-miui-firmware",
       "url": "https://github.com/ampm801031-ux/ninebot-tft-miui-firmware",
       "description": "九号 TFT 仪表 2.5.15「米系」主题固件归档",
@@ -966,19 +979,6 @@
       "rubric": "no_code",
       "rubric_label": "Попробуй без кода",
       "reason": "есть сигналы готового продукта"
-    },
-    {
-      "full_name": "ycnaFancy/dshlauncher",
-      "url": "https://github.com/ycnaFancy/dshlauncher",
-      "description": null,
-      "language": "C#",
-      "stars": 363,
-      "topics": [],
-      "homepage": null,
-      "created_at": "2026-12-11T12:37:53Z",
-      "rubric": "candidate",
-      "rubric_label": "Нужна проверка",
-      "reason": "категория неочевидна — решить при редактуре"
     },
     {
       "full_name": "LightningTruss/Uncensored-AI-Generation",
@@ -1166,7 +1166,7 @@
       "url": "https://github.com/Send-from-my-Claude/AI-book",
       "description": null,
       "language": null,
-      "stars": 348,
+      "stars": 349,
       "topics": [],
       "homepage": null,
       "created_at": "2026-12-16T12:01:38Z",
