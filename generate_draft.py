@@ -146,7 +146,7 @@ def build_user_prompt(main: dict, mentions: list) -> str:
      самых быстрорастущих проектов на GitHub».
 3. Разделитель «---», затем блок «Ещё сегодня в тренде:» — по одной
    строке на каждый проект из списка ниже, формат:
-   «- [Имя](ссылка проекта из списка) — суть по-русски в 5-8 словах».
+   «- [Имя](ссылка проекта из списка) — суть по-русски в 3-6 словах».
 
 ОБРАЗЕЦ ТОНА (не копируй факты, только стиль):
 Lumen — конвертер фото в обои для рабочего стола. Кидаешь картинку,
@@ -164,7 +164,10 @@ Lumen — конвертер фото в обои для рабочего сто
 - Не выдумывай функции и свойства, которых нет в описании.
 - Текст ссылки честно называй, куда она ведёт: «[freefall на GitHub](ссылка)»
   или «[сайт проекта](ссылка)», без подмены адреса.
-- Объём основного блока (до «---»): до 900 знаков.
+- Объём основного блока (до «---»): до 700 знаков.
+- Весь пост целиком, вместе с блоком упоминаний, — не длиннее
+  1000 знаков: в Telegram текст поста идёт подписью к картинке,
+  а там лимит 1024 знака.
 - Markdown-разметку не используй (звёздочки **, решётки #) — чистый
   текст, выделение добавит редактор при публикации.
 - {emoji_rule}
@@ -368,33 +371,47 @@ def template_draft(main: dict, mentions: list) -> str:
     return "\n".join(lines)
 
 
-def write_draft(main_proj: dict, how: str, mode: str, post: str,
-                candidates: list, posted: set, exclude: set) -> str:
-    """Сохраняет один черновик в data/drafts/ и возвращает путь."""
+def drafted_projects() -> set:
+    """Проекты, по которым уже есть черновик, — не генерируем повторно.
+
+    Черновик может ждать решения редактора несколько дней: пока он
+    лежит в data/drafts/ без решения, план дня этот проект не берёт.
+    """
+    drafted = set()
+    for path in glob.glob(os.path.join("data", "drafts", "draft_*.md")):
+        try:
+            with open(path, encoding="utf-8") as f:
+                head = f.read(2000)
+        except OSError:
+            continue
+        m = re.search(r"^Проект:\s*(.+?)\s*\|", head, re.M)
+        if m:
+            drafted.add(m.group(1))
+    return drafted
+
+
+def write_draft(main_proj: dict, how: str, mode: str, post: str) -> str:
+    """Сохраняет один черновик в data/drafts/ и возвращает путь.
+
+    Файл устроен так: несколько строк шапки для редактора, затем
+    строка «---», затем готовый текст поста. Всё, что после «---»,
+    этап публикации отправляет в канал как есть.
+    """
     os.makedirs(os.path.join("data", "drafts"), exist_ok=True)
     today = dt.date.today().isoformat()
     slug = re.sub(r"[^a-zA-Z0-9._-]", "",
                   main_proj["full_name"].split("/")[-1]) or "project"
     draft_path = os.path.join("data", "drafts", f"draft_{today}_{slug}.md")
-    next_top = [c["full_name"] for c in candidates
-                if c["full_name"] not in exclude
-                and c["full_name"] not in posted][:5]
     draft = (
         f"# Черновик поста — {today}\n\n"
         f"Проект: {main_proj['full_name']} | рубрика: "
         f"{main_proj['rubric_label']} | звёзды: {main_proj['stars']}\n"
         f"Выбор: {how}\n"
-        f"Режим: {mode}\n"
-        "Перед публикацией проверьте шаги установки и цифры — "
-        "ИИ иногда путает детали.\n\n"
+        f"Режим: {mode}\n\n"
         + ("⚠ Текст ниже — заготовка по шаблону: переведите описание, "
            "добавьте суть и проверьте шаги перед публикацией.\n\n"
            if mode.startswith("ФОЛБЭК") else "")
-        + f"---\n\n{post}\n\n---\n\n"
-        f"## Служебное (не публикуется)\n\n"
-        f"Кандидаты на следующие дни (топ-5):\n"
-        + "\n".join(f"- {n}" for n in next_top)
-        + "\n"
+        + f"---\n\n{post}\n"
     )
     with open(draft_path, "w", encoding="utf-8") as f:
         f.write(draft)
@@ -418,6 +435,14 @@ def main():
         payload = json.load(f)
     candidates = payload["candidates"]
     posted = load_posted()
+
+    # Проекты, по которым уже лежит черновик (ждёт решения редактора),
+    # из плана дня тоже исключаем — второй черновик того же не нужен.
+    drafted = drafted_projects()
+    if drafted:
+        print(f"Черновики уже есть по {len(drafted)} проектам — "
+              "их план дня не берёт.")
+    posted |= drafted
 
     # План дня: по одному проекту на рубрику (или один проект по --repo)
     if args.repo:
@@ -467,8 +492,7 @@ def main():
                   "переведите и допишите его руками.".center(72))
             print("!" * 72)
 
-        draft_path = write_draft(main_proj, how, mode, post,
-                                 candidates, posted, taken)
+        draft_path = write_draft(main_proj, how, mode, post)
         drafts.append((draft_path, mode))
 
         print("\n" + "=" * 72)
