@@ -1,0 +1,551 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+«GitHub дня» — этап конвейера: РЕДАКТУРА И ПУБЛИКАЦИЯ (этап 5).
+
+Черновики из data/drafts/ бот отправляет редактору в личку — ровно в
+том виде, в котором их увидит канал, — и под каждым текстом две
+кнопки: «Опубликовать» и «Пропустить». «Опубликовать» ставит пост в
+канал, «Пропустить» вычёркивает проект из будущих планов дня.
+
+Каждый пост — не голый текст, а картинка + подпись: GitHub сам
+рисует PNG-карточку (1200x600) для любого репозитория, бот
+прикладывает её фото, а текст поста делает подписью к ней.
+Подпись к фото в Telegram ограничена 1024 знаками, поэтому если
+текст не влез или карточка не открылась — пост уходит обычным
+сообщением: конвейер не ломается, просто без картинки.
+
+Своего сервера не нужно: шаг конвейера («Сбор трендов») отправляет
+черновики и ждёт нажатия до 10 минут, а workflow «Бот редактора»
+каждые 10 минут подхватывает нажатия, сделанные позже, — кнопки в
+Telegram не сгорают. Нажатия обрабатываются только от chat_id
+редактора: чужим кнопки отвечают отказом.
+
+Запуск:
+    python publish_bot.py notify [--wait 600] [--force]
+                                           # отправить черновики в личку
+                                           # и подождать кнопки
+    python publish_bot.py catchup         # разобрать накопленные нажатия
+    python publish_bot.py whoami          # узнать свой chat_id (один раз)
+
+Переменные окружения (в GitHub Actions подставляются автоматически):
+    BOT_TOKEN      — токен бота из @BotFather (Secret)
+    OWNER_CHAT_ID  — личный chat_id редактора (Secret)
+    CHANNEL_ID     — канал публикации, по умолчанию @github_dnya
+"""
+
+import argparse
+import datetime as dt
+import glob
+import html
+import json
+import os
+import re
+import sys
+import time
+
+import requests
+
+# ======================================================================
+#   НАСТРОЙКИ — единственное место, которое вы правите под себя
+# ======================================================================
+
+API_BASE = "https://api.telegram.org"   # сам Telegram (не менять)
+CHANNEL_DEFAULT = "@github_dnya"        # канал, куда уходят посты
+WAIT_DEFAULT = 600                      # сколько секунд ждать нажатие кнопки
+WHOAMI_TIMEOUT = 150                    # сколько секунд ждать /start
+POLL_SLICE = 25                         # длинный опрос кусками, секунд
+
+# Порядок показа черновиков в личке — по рубрикам
+RUBRIC_ORDER = {
+    "Попробуй без кода": 0,
+    "Для вайб-кодеров": 1,
+    "Разобраться и повторить": 2,
+    "Кандидаты": 3,
+}
+
+DRAFTS_DIR = os.path.join("data", "drafts")
+POSTED_LOG = os.path.join("data", "posted_log.json")
+BOT_STATE = os.path.join("data", "bot_state.json")
+
+# Ссылка в формате Telegram: [текст](https://...)
+LINK_RE = re.compile(r"\[([^\]\n]+)\]\((https?://[^)\s]+)\)")
+
+
+def card_url(full_name):
+    """Карточка репозитория, которую GitHub рисует сам (PNG 1200x600).
+
+    Это та самая картинка, которую видно при репосте ссылки на GitHub.
+    Ключей и регистрации не нужно — карточка хостится самим GitHub.
+    Если у проекта есть своя обложка (социальное превью), карточка
+    вернёт её — ещё красивее.
+    """
+    full_name = (full_name or "").strip().strip("/")
+    if "/" not in full_name:
+        return None
+    owner, repo = full_name.split("/", 1)
+    return f"https://opengraph.github.com/1/{owner}/{repo}"
+
+
+# ======================================================================
+#   Telegram Bot API — тонкая обёртка
+# ======================================================================
+
+def api(token, method, params, timeout=35):
+    """Один вызов Telegram API. Всегда возвращает словарь-ответ."""
+    base = os.environ.get("TELEGRAM_API", API_BASE).rstrip("/")
+    url = f"{base}/bot{token}/{method}"
+    try:
+        resp = requests.post(url, json=params, timeout=(10, timeout))
+        return resp.json()
+    except (requests.RequestException, ValueError) as exc:
+        return {"ok": False, "description": f"сеть: {exc.__class__.__name__}"}
+
+
+def get_updates(token, offset, timeout):
+    """Long polling. При 409 (кто-то ещё опрашивает) — пауза и повтор."""
+    for attempt in (1, 2, 3):
+        resp = api(token, "getUpdates",
+                   {"offset": offset, "timeout": timeout,
+                    "allowed_updates": ["message", "callback_query"]},
+                   timeout=timeout + 15)
+        if resp.get("ok"):
+            return resp["result"]
+        if resp.get("error_code") == 409 and attempt < 3:
+            print("  (другой шаг бота сейчас тоже опрашивает — подожду 20 с)")
+            time.sleep(20)
+            continue
+        print(f"getUpdates не удался: {resp.get('description')}")
+        return []
+    return []
+
+
+# ======================================================================
+#   Файлы данных
+# ======================================================================
+
+def load_json(path, default):
+    if os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            return default
+    return default
+
+
+def save_json(path, data):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def load_entries():
+    """Журнал решений: что опубликовано / пропущено."""
+    entries = load_json(POSTED_LOG, [])
+    return entries if isinstance(entries, list) else []
+
+
+def append_entry(entry):
+    entries = load_entries()
+    entries.append(entry)
+    save_json(POSTED_LOG, entries)
+    print(f"Журнал: {entry['status']} — {entry.get('full_name') or entry.get('draft')}")
+
+
+def decided_names():
+    """Проекты, по которым редактор уже принял решение."""
+    return {e.get("full_name") for e in load_entries()
+            if e.get("full_name") and e.get("status") in ("posted", "skipped")}
+
+
+# ======================================================================
+#   Черновик: разобрать файл на шапку и чистый текст поста
+# ======================================================================
+
+def parse_draft(path):
+    """Шапка — для журнала, текст после первой строки «---» — это пост.
+
+    Хвост «## Служебное» из черновиков этапа 4 отрезается: в канал
+    попадает только сам пост, без служебных пометок.
+    """
+    with open(path, encoding="utf-8") as f:
+        raw = f.read()
+    info = {"file": os.path.basename(path),
+            "full_name": "", "rubric_label": ""}
+    m = re.search(r"^Проект:\s*(.+?)\s*\|", raw, re.M)
+    if m:
+        info["full_name"] = m.group(1)
+    m = re.search(r"рубрика:\s*([^|\n]+)", raw)
+    if m:
+        info["rubric_label"] = m.group(1).strip()
+
+    lines = raw.splitlines()
+    try:
+        start = next(i for i, ln in enumerate(lines) if ln.strip() == "---")
+        body = lines[start + 1:]
+    except StopIteration:
+        body = lines
+    for i, ln in enumerate(body):
+        if ln.startswith("## Служебное"):
+            body = body[:i]
+            break
+    while body and body[-1].strip() in ("", "---"):
+        body.pop()
+    info["post"] = "\n".join(body).strip()
+    return info
+
+
+def to_html(text):
+    """[текст](ссылка) → <a href="...">текст</a>, остальное экранируется."""
+    parts, last = [], 0
+    for m in LINK_RE.finditer(text):
+        parts.append(html.escape(text[last:m.start()]))
+        parts.append('<a href="{}">{}</a>'.format(
+            html.escape(m.group(2), quote=True), html.escape(m.group(1))))
+        last = m.end()
+    parts.append(html.escape(text[last:]))
+    return "".join(parts)
+
+
+def to_plain(text):
+    """Запасной вариант без разметки: «текст (ссылка)»."""
+    return LINK_RE.sub(lambda m: f"{m.group(1)} ({m.group(2)})", text)
+
+
+def pending_drafts():
+    """Черновики без решения редактора; при дубле проекта — свежайший."""
+    if not os.path.isdir(DRAFTS_DIR):
+        return []
+    decided_files = {e.get("draft") for e in load_entries() if e.get("draft")}
+    decided = decided_names()
+    by_project = {}
+    for path in sorted(glob.glob(os.path.join(DRAFTS_DIR, "draft_*.md"))):
+        info = parse_draft(path)
+        if info["file"] in decided_files or info["full_name"] in decided:
+            continue
+        if info["full_name"] and info["full_name"] in by_project:
+            continue          # этот проект уже ждёт решения свежим черновиком
+        by_project[info["full_name"] or info["file"]] = info
+    drafts = list(by_project.values())
+    drafts.sort(key=lambda d: RUBRIC_ORDER.get(d["rubric_label"], 9))
+    return drafts
+
+
+# ======================================================================
+#   Отправка сообщений
+# ======================================================================
+
+def draft_keyboard(fname):
+    return {"inline_keyboard": [[
+        {"text": "Опубликовать", "callback_data": f"pub|{fname}"},
+        {"text": "Пропустить", "callback_data": f"skip|{fname}"},
+    ]]}
+
+
+def send_post(token, chat_id, post, full_name="", keyboard=None):
+    """Пост в чат: карточка проекта с GitHub фото + текст поста подписью.
+
+    Сначала пробуем фото с подписью (это и есть вид поста в канале).
+    Если не вышло — подпись длиннее 1024 знаков, карточка не открылась,
+    Telegram не понял разметку — тем же текстом обычным сообщением:
+    лучше пост без картинки, чем никакого.
+    """
+    photo = card_url(full_name)
+    if photo:
+        params = {"chat_id": chat_id, "photo": photo,
+                  "caption": to_html(post), "parse_mode": "HTML"}
+        if keyboard:
+            params["reply_markup"] = json.dumps(keyboard)
+        resp = api(token, "sendPhoto", params)
+        if resp.get("ok"):
+            return resp
+        reason = str(resp.get("description", ""))
+        if "parse entities" in reason:   # разметка не понялась — чистый текст
+            params["caption"] = to_plain(post)
+            params.pop("parse_mode")
+            resp = api(token, "sendPhoto", params)
+            if resp.get("ok"):
+                return resp
+        print(f"  Карточка не прицепилась ({reason}) — отправляю текстом")
+
+    params = {"chat_id": chat_id, "text": to_html(post), "parse_mode": "HTML"}
+    if keyboard:
+        params["reply_markup"] = json.dumps(keyboard)
+    resp = api(token, "sendMessage", params)
+    if not resp.get("ok"):
+        params["text"] = to_plain(post)
+        params.pop("parse_mode")
+        resp = api(token, "sendMessage", params)
+    return resp
+
+
+def mark_draft(token, chat_id, message_id, is_photo, orig, note):
+    """Дописать решение к сообщению-черновику и снять кнопки.
+
+    Текстовому сообщению решение дописывается в конец, а у фото
+    лимит подписи 1024 знака — там остаётся заголовок поста (первая
+    строка) и решение под ним.
+    """
+    if is_photo:
+        head = orig.splitlines()[0].strip()[:200] if orig.strip() else ""
+        return api(token, "editMessageCaption",
+                   {"chat_id": chat_id, "message_id": message_id,
+                    "caption": f"{head}\n\n— {note}"[:1000]})
+    return api(token, "editMessageText",
+               {"chat_id": chat_id, "message_id": message_id,
+                "text": (orig + f"\n\n— {note}")[:4000]})
+
+
+# ======================================================================
+#   Нажатия кнопок
+# ======================================================================
+
+def handle_callback(cb, token, owner):
+    cb_id = cb["id"]
+
+    def answer(text=""):
+        api(token, "answerCallbackQuery",
+            {"callback_query_id": cb_id, "text": text[:190]})
+
+    # 1) Кнопки работают только у редактора канала
+    if str(cb.get("from", {}).get("id", "")) != str(owner):
+        answer("Кнопки доступны только редактору канала")
+        print("Нажатие от постороннего пользователя — отклонено")
+        return
+
+    action, _, fname = cb.get("data", "").partition("|")
+    msg = cb.get("message", {})
+    chat_id = msg.get("chat", {}).get("id")
+    message_id = msg.get("message_id")
+    is_photo = bool(msg.get("photo"))   # черновик пришёл карточкой
+    orig_text = msg.get("caption") or msg.get("text", "")
+
+    if action == "pub":
+        done = next((e for e in load_entries()
+                     if e.get("draft") == fname and e.get("status") == "posted"),
+                    None)
+        if done:
+            answer(f"Уже опубликовано: {done.get('url', '')}")
+            return
+        path = os.path.join(DRAFTS_DIR, fname)
+        if not os.path.isfile(path):
+            note = f"Черновик не найден в репозитории: {fname}"
+            mark_draft(token, chat_id, message_id, is_photo, orig_text, note)
+            answer(note)
+            return
+        info = parse_draft(path)
+        channel = os.environ.get("CHANNEL_ID", "").strip() or CHANNEL_DEFAULT
+        resp = send_post(token, channel, info["post"],
+                         full_name=info["full_name"])
+        if not resp.get("ok"):
+            note = f"Не удалось отправить в канал: {resp.get('description')}"
+            mark_draft(token, chat_id, message_id, is_photo, orig_text, note)
+            answer(note)
+            return
+        result = resp["result"]
+        username = result.get("chat", {}).get("username", "github_dnya")
+        url = f"https://t.me/{username}/{result.get('message_id', '')}"
+        append_entry({
+            "date": dt.date.today().isoformat(),
+            "full_name": info["full_name"],
+            "rubric_label": info["rubric_label"],
+            "status": "posted",
+            "draft": fname,
+            "message_id": result.get("message_id"),
+            "url": url,
+        })
+        mark_draft(token, chat_id, message_id, is_photo, orig_text,
+                   f"ОПУБЛИКОВАНО: {url}")
+        answer("Опубликовано")
+        print(f"ОПУБЛИКОВАН пост: {info['full_name'] or fname} → {url}")
+
+    elif action == "skip":
+        path = os.path.join(DRAFTS_DIR, fname)
+        full_name = ""
+        rubric_label = ""
+        if os.path.isfile(path):
+            info = parse_draft(path)
+            full_name, rubric_label = info["full_name"], info["rubric_label"]
+        append_entry({
+            "date": dt.date.today().isoformat(),
+            "full_name": full_name,
+            "rubric_label": rubric_label,
+            "status": "skipped",
+            "draft": fname,
+        })
+        mark_draft(token, chat_id, message_id, is_photo, orig_text,
+                   "ПРОПУЩЕНО: проект исключён из будущих планов")
+        answer("Пропущено")
+        print(f"ПРОПУЩЕН черновик: {full_name or fname}")
+    else:
+        answer()
+
+
+def process_update(update, token, owner, state):
+    """Одно обновление: кнопка или сообщение. Возвращает состояние."""
+    if "update_id" in update:
+        state["last_update_id"] = update["update_id"]
+    cb = update.get("callback_query")
+    if cb:
+        handle_callback(cb, token, owner)
+        return state
+    msg = update.get("message")
+    if msg and msg.get("chat", {}).get("type") == "private":
+        who = msg["chat"]["id"]
+        if str(who) == str(owner):
+            api(token, "sendMessage", {"chat_id": who, "text":
+                "Это редакторский бот канала «GitHub дня». Черновики "
+                "приходят сюда после запуска конвейера — под ними кнопки "
+                "«Опубликовать» и «Пропустить»."})
+        else:
+            print(f"Сообщение от постороннего чата {who} — игнорирую")
+    return state
+
+
+# ======================================================================
+#   Режимы запуска
+# ======================================================================
+
+def cmd_notify(token, owner, wait, force):
+    state = load_json(BOT_STATE, {"last_update_id": 0, "notified": []})
+    drafts = pending_drafts()
+    fresh = [d for d in drafts if force or d["file"] not in state["notified"]]
+
+    if not drafts:
+        print("Нерешённых черновиков нет — редактору писать нечего.")
+        return
+    if not fresh:
+        print("Все черновики уже отправлены редактору — новых нет.")
+        return
+
+    sent = 0
+    for d in fresh:
+        resp = send_post(token, owner, d["post"], full_name=d["full_name"],
+                         keyboard=draft_keyboard(d["file"]))
+        if resp.get("ok"):
+            sent += 1
+            state.setdefault("notified", []).append(d["file"])
+            print(f"  Отправлен черновик: {d['file']}"
+                  + (f" ({d['rubric_label']})" if d["rubric_label"] else ""))
+        else:
+            print(f"  НЕ отправлен {d['file']}: {resp.get('description')}")
+            if resp.get("error_code") in (400, 403):
+                print("  Подсказка: сначала напишите боту в Telegram "
+                      "(кнопка START), затем запустите шаг снова.")
+    save_json(BOT_STATE, state)
+    if sent == 0:
+        sys.exit("Не удалось отправить ни одного черновика — см. ошибки выше.")
+
+    print(f"Отправлено редактору: {sent}. "
+          + (f"Жду нажатие кнопки до {wait} сек..." if wait > 0
+             else "Ожидание кнопок пропущено (--wait 0)."))
+
+    if wait <= 0:
+        print("Нажатия подхватит workflow «Бот редактора» "
+              "(проверяет каждые 10 минут).")
+        return
+    deadline = time.time() + wait
+    while time.time() < deadline:
+        updates = get_updates(token, state.get("last_update_id", 0) + 1,
+                              POLL_SLICE)
+        for u in updates:
+            state = process_update(u, token, owner, state)
+        if updates:
+            save_json(BOT_STATE, state)
+    print("Окно ожидания закрыто. Нажатия, сделанные позже, подхватит "
+          "workflow «Бот редактора» (проверяет каждые 10 минут).")
+
+
+def cmd_catchup(token, owner):
+    state = load_json(BOT_STATE, {"last_update_id": 0, "notified": []})
+    total = 0
+    while True:
+        updates = get_updates(token, state.get("last_update_id", 0) + 1,
+                             timeout=0)
+        if not updates:
+            break
+        for u in updates:
+            state = process_update(u, token, owner, state)
+            total += 1
+        save_json(BOT_STATE, state)
+    print(f"Обработано обновлений: {total}.")
+
+
+def cmd_whoami(token):
+    print("Жду ваше сообщение боту (кнопка START или любой текст) "
+          f"до {WHOAMI_TIMEOUT} сек...")
+    deadline = time.time() + WHOAMI_TIMEOUT
+    offset = 0
+    while time.time() < deadline:
+        for u in get_updates(token, offset + 1, POLL_SLICE):
+            offset = u.get("update_id", offset)
+            msg = u.get("message")
+            if msg and msg.get("chat", {}).get("type") == "private":
+                cid = msg["chat"]["id"]
+                name = msg["chat"].get("first_name") or ""
+                api(token, "sendMessage", {
+                    "chat_id": cid,
+                    "text": f"Вижу вас, {name}! Ваш chat_id: {cid}. "
+                            "Сохраните его в Secrets репозитория как "
+                            "OWNER_CHAT_ID."})
+                print("=" * 52)
+                print(f"ВАШ CHAT_ID: {cid}")
+                print("=" * 52)
+                print("Дальше: Settings → Secrets and variables → Actions →")
+                print("New repository secret → имя OWNER_CHAT_ID, "
+                      f"значение {cid}")
+                return
+    print("Не дождался сообщения. Откройте чат с ботом, нажмите START")
+    print("и запустите этот шаг ещё раз.")
+
+
+# ======================================================================
+#   Точка входа
+# ======================================================================
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="«GitHub дня», этап 5: черновики в личку, публикация "
+                    "по кнопке.")
+    parser.add_argument("mode",
+                         choices=["notify", "catchup", "whoami"],
+                         help="notify — отправить черновики и ждать кнопки; "
+                              "catchup — разобрать накопленные нажатия; "
+                              "whoami — узнать chat_id редактора")
+    parser.add_argument("--wait", type=int, default=WAIT_DEFAULT,
+                        help="сколько секунд ждать нажатие кнопки "
+                             "(по умолчанию 600)")
+    parser.add_argument("--force", action="store_true",
+                        help="отправить повторно даже уже отправленные "
+                             "черновики")
+    args = parser.parse_args()
+
+    token = os.environ.get("BOT_TOKEN", "").strip()
+    owner = os.environ.get("OWNER_CHAT_ID", "").strip()
+
+    if not token:
+        print("Секрет BOT_TOKEN не задан — этап публикации пропущен "
+              "(конвейер не пострадал).")
+        print("Добавьте токен бота: Settings → Secrets and variables →")
+        print("Actions → New repository secret → BOT_TOKEN. Черновики")
+        print("тем временем сохранены в data/drafts/.")
+        return
+    if args.mode == "whoami":
+        cmd_whoami(token)
+        return
+    if not owner:
+        print("Секрет OWNER_CHAT_ID не задан — этап публикации пропущен.")
+        print("Узнайте свой chat_id: Actions → «Бот редактора» →")
+        print("Run workflow → whoami. Затем добавьте его в Secrets "
+              "как OWNER_CHAT_ID.")
+        return
+    if args.mode == "notify":
+        cmd_notify(token, owner, max(0, args.wait), args.force)
+    else:
+        cmd_catchup(token, owner)
+
+
+if __name__ == "__main__":
+    main()
