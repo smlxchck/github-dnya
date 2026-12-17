@@ -14,9 +14,15 @@ on:
 permissions:
   contents: write
 
+# Не даём двум конвейерам мешать друг другу (и боту из «Бот редактора»):
+concurrency:
+  group: editor-bot
+  cancel-in-progress: false
+
 jobs:
   collect:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Забрать код репозитория
         uses: actions/checkout@v4
@@ -45,6 +51,18 @@ jobs:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
+
+      # Черновики уходят редактору в личку, под каждым — кнопки
+      # «Опубликовать» и «Пропустить». Бот ждёт нажатие до 10 минут;
+      # нажатия позже подхватывает workflow «Бот редактора».
+      # Пока секреты BOT_TOKEN/OWNER_CHAT_ID не заданы, шаг просто
+      # печатает подсказку и не ломает конвейер.
+      - name: Отправить черновики редактору (бот ждёт кнопки до 10 минут)
+        run: python publish_bot.py notify --wait 600
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          OWNER_CHAT_ID: ${{ secrets.OWNER_CHAT_ID }}
+          CHANNEL_ID: ${{ vars.CHANNEL_ID }}
 
       - name: Сохранить данные в репозиторий
         run: |
