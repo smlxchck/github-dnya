@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-17T17:12:59",
+    "generated_at": "2026-12-17T18:11:38",
     "params": {
       "days_window": 7,
       "min_stars": 50,
@@ -10,9 +10,9 @@
     "skipped_as_devonly": 2,
     "counts": {
       "no_code": 6,
-      "vibe": 25,
+      "vibe": 26,
       "learn": 4,
-      "candidate": 23
+      "candidate": 22
     }
   },
   "candidates": [
@@ -21,7 +21,7 @@
       "url": "https://github.com/walidboulanouar/freefall",
       "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "language": "Python",
-      "stars": 24409,
+      "stars": 24639,
       "topics": [
         "ai-agent",
         "claude",
@@ -53,7 +53,7 @@
       "url": "https://github.com/saadkamal/opensky",
       "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
       "language": "JavaScript",
-      "stars": 4488,
+      "stars": 4545,
       "topics": [
         "ai-agent",
         "chatgpt",
@@ -87,7 +87,7 @@
       "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
       "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
       "language": "Python",
-      "stars": 3715,
+      "stars": 3719,
       "topics": [
         "llama-cpp",
         "local-ai",
@@ -110,7 +110,7 @@
       "url": "https://github.com/anomalyco/blood",
       "description": "A safe systems programming language with zero unsafe, typed effects, value semantics, and a self-hosting compiler.",
       "language": null,
-      "stars": 2350,
+      "stars": 2355,
       "topics": [
         "algebraic-effects",
         "blood",
@@ -131,7 +131,7 @@
       "url": "https://github.com/lostfnm/hotd0g",
       "description": null,
       "language": "Objective-C",
-      "stars": 2279,
+      "stars": 2287,
       "topics": [],
       "homepage": null,
       "created_at": "2026-12-11T20:58:48Z",
@@ -144,7 +144,7 @@
       "url": "https://github.com/petergpt/cpp-3d-styles",
       "description": "Explore 630 animation styles and 15 longer films. Find a look, study a shot and adapt the C++ to a new scene.",
       "language": "C++",
-      "stars": 2183,
+      "stars": 2185,
       "topics": [],
       "homepage": "https://cpp-3d-styles.petergostev.chatgpt.site/",
       "created_at": "2026-12-11T16:31:45Z",
@@ -157,7 +157,7 @@
       "url": "https://github.com/lymvista/DeskDive",
       "description": "Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
       "language": "Rust",
-      "stars": 2034,
+      "stars": 2072,
       "topics": [
         "codex",
         "computer-use",
@@ -189,7 +189,7 @@
       "url": "https://github.com/azakhary/humanoit",
       "description": "Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.",
       "language": "JavaScript",
-      "stars": 1441,
+      "stars": 1481,
       "topics": [],
       "homepage": "https://humanoit.dev",
       "created_at": "2026-12-15T16:09:30Z",
@@ -202,7 +202,7 @@
       "url": "https://github.com/SirilLM/siri-llm",
       "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
       "language": "JavaScript",
-      "stars": 1393,
+      "stars": 1429,
       "topics": [],
       "homepage": "https://github.com/SirilLM/siri-llm",
       "created_at": "2026-12-16T14:01:50Z",
@@ -215,7 +215,7 @@
       "url": "https://github.com/huami1314/Facet",
       "description": "iOS Wallet card face, status bar & system customization utility (iOS 16.0–27.3 RC)",
       "language": "Swift",
-      "stars": 1253,
+      "stars": 1257,
       "topics": [],
       "homepage": null,
       "created_at": "2026-12-12T11:38:12Z",
@@ -228,7 +228,7 @@
       "url": "https://github.com/zhenbai123/GPT-code-video-skills",
       "description": "GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包、千问、MiniMax 都适用）— 支持反推视频提示词与逆向拆解（融合 rea-video 源码），全量整合 662 个开源 AI 纯代码视频技能、10 大分类手册与零依赖本地脚本",
       "language": "Python",
-      "stars": 1067,
+      "stars": 1070,
       "topics": [],
       "homepage": "",
       "created_at": "2026-12-12T08:03:30Z",
@@ -241,7 +241,7 @@
       "url": "https://github.com/ShintoKosei/Opusetta",
       "description": "LSPosed (API 102) Device Region & Environment Guard Module for Android",
       "language": "Kotlin",
-      "stars": 1052,
+      "stars": 1053,
       "topics": [
         "android",
         "claude",
@@ -265,7 +265,7 @@
       "url": "https://github.com/cayden970207/nb3-pixel-character-craft",
       "description": "Open-source Nano Banana 3 Agent Skill for true-pixel 2D game character sprites: 12 studio Style Starters + 100% CC0 2-Bone IK 8-dir Isometric & 4-dir Top-Down mannequins + lossless grid extractor & auto-mirror sheet assembler.",
       "language": "Python",
-      "stars": 1041,
+      "stars": 1046,
       "topics": [
         "agent-skill",
         "cc0",
@@ -289,7 +289,7 @@
       "url": "https://github.com/nexu-io/opentv",
       "description": "🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view & $100K dramas on ReelShort, DramaBox, ShortMax, PineDrama, 红果 & TikTok.",
       "language": "TypeScript",
-      "stars": 929,
+      "stars": 955,
       "topics": [
         "agent-skills",
         "ai-agents",
@@ -408,7 +408,7 @@
       "url": "https://github.com/lmdk321321/AI-API-Gateway-Rankings",
       "description": "AI API gateway ranking · OpenAI API reseller · Claude API relay · cheapest OpenAI API gateway · Claude API discount · AI API proxy ranking · GPT API gateway worldwide · Codex API gateway · Claude Code API relay · AI API gateway comparison · best AI API gateways · AI API provider rankings · third-party AI API providers · LLM API provider comparison ",
       "language": "HTML",
-      "stars": 809,
+      "stars": 812,
       "topics": [],
       "homepage": "",
       "created_at": "2026-12-11T07:08:41Z",
@@ -421,7 +421,7 @@
       "url": "https://github.com/Exploit-Garbage/Plumb",
       "description": "Autonomous multi-agent 0-day vulnerability research system for closed-source, self-hosted software — real deployment, live RCE verification, and full reasoning traces.",
       "language": "Python",
-      "stars": 802,
+      "stars": 804,
       "topics": [
         "0day",
         "ai-security",
@@ -450,7 +450,7 @@
       "url": "https://github.com/vanwayplus/open_solved_jepa",
       "description": "Open 'Solved JEPA'",
       "language": "Python",
-      "stars": 743,
+      "stars": 745,
       "topics": [],
       "homepage": "",
       "created_at": "2026-12-14T12:38:15Z",
@@ -463,7 +463,7 @@
       "url": "https://github.com/ds-kimi/keytremor",
       "description": "Your MacBook can feel what you type: reads keystrokes from the built-in motion sensor (accelerometer + gyroscope). A browser game, the full evaluation, and defenses.",
       "language": "Python",
-      "stars": 676,
+      "stars": 678,
       "topics": [
         "accelerometer",
         "apple-silicon",
@@ -489,7 +489,7 @@
       "url": "https://github.com/IdentityCop/car-negotiation-skill",
       "description": null,
       "language": null,
-      "stars": 653,
+      "stars": 660,
       "topics": [],
       "homepage": null,
       "created_at": "2026-12-15T00:43:49Z",
@@ -502,7 +502,7 @@
       "url": "https://github.com/naklecha/caramel-2",
       "description": "Caramel-2, a voice model that runs on your MacBook",
       "language": "Python",
-      "stars": 622,
+      "stars": 639,
       "topics": [],
       "homepage": "",
       "created_at": "2026-12-16T01:37:29Z",
@@ -511,30 +511,11 @@
       "reason": "категория неочевидна — решить при редактуре"
     },
     {
-      "full_name": "Intelfy-Co/virality-skills",
-      "url": "https://github.com/Intelfy-Co/virality-skills",
-      "description": "Agent skills for making games people click on, built on Intelfy's free game data API. First up: Roblox thumbnails and icons from what the top games in your niche do.",
-      "language": "Python",
-      "stars": 591,
-      "topics": [
-        "agent-skills",
-        "claude-code",
-        "gemini",
-        "roblox",
-        "thumbnails"
-      ],
-      "homepage": null,
-      "created_at": "2026-12-11T05:19:36Z",
-      "rubric": "vibe",
-      "rubric_label": "Для вайб-кодеров",
-      "reason": "ИИ-тематика"
-    },
-    {
       "full_name": "flowith-ai/awesome-gpt-6.3-astra",
       "url": "https://github.com/flowith-ai/awesome-gpt-6.3-astra",
       "description": "2,908 things people made with GPT-6.3 Astra on X, with covers, MP4s and how they were made, plus 46 resources. Updated as new works appear. Agents can search it with the included skill.",
       "language": "JavaScript",
-      "stars": 584,
+      "stars": 597,
       "topics": [
         "agent-skills",
         "ai-video",
@@ -560,6 +541,38 @@
       "reason": "обучающий материал"
     },
     {
+      "full_name": "Intelfy-Co/virality-skills",
+      "url": "https://github.com/Intelfy-Co/virality-skills",
+      "description": "Agent skills for making games people click on, built on Intelfy's free game data API. First up: Roblox thumbnails and icons from what the top games in your niche do.",
+      "language": "Python",
+      "stars": 592,
+      "topics": [
+        "agent-skills",
+        "claude-code",
+        "gemini",
+        "roblox",
+        "thumbnails"
+      ],
+      "homepage": null,
+      "created_at": "2026-12-11T05:19:36Z",
+      "rubric": "vibe",
+      "rubric_label": "Для вайб-кодеров",
+      "reason": "ИИ-тематика"
+    },
+    {
+      "full_name": "xzx34/PaperDraw",
+      "url": "https://github.com/xzx34/PaperDraw",
+      "description": "PaperDraw is a harness for drawing the figures and tables of research papers, operated by agents such as Claude Code and Codex",
+      "language": "Python",
+      "stars": 561,
+      "topics": [],
+      "homepage": "",
+      "created_at": "2026-12-16T21:50:17Z",
+      "rubric": "vibe",
+      "rubric_label": "Для вайб-кодеров",
+      "reason": "ИИ-тематика"
+    },
+    {
       "full_name": "Dgkncn/antigravity-breakarmor",
       "url": "https://github.com/Dgkncn/antigravity-breakarmor",
       "description": "Google Antigravity (AGY) v4.5 一键满血直通部署套件（精简防截断规约 / 三阶段巩固 Hook / 自动更新冻结 / 异步实时健康悬浮窗 / 一键无损回滚） | nnnnbbbplus原创",
@@ -573,24 +586,11 @@
       "reason": "категория неочевидна — решить при редактуре"
     },
     {
-      "full_name": "xzx34/PaperDraw",
-      "url": "https://github.com/xzx34/PaperDraw",
-      "description": "PaperDraw is a harness for drawing the figures and tables of research papers, operated by agents such as Claude Code and Codex",
-      "language": "Python",
-      "stars": 543,
-      "topics": [],
-      "homepage": "",
-      "created_at": "2026-12-16T21:50:17Z",
-      "rubric": "vibe",
-      "rubric_label": "Для вайб-кодеров",
-      "reason": "ИИ-тематика"
-    },
-    {
       "full_name": "VGLALALA/vodka-rdna",
       "url": "https://github.com/VGLALALA/vodka-rdna",
       "description": "VODKA, the Xbox Series compatibility layer, made to run on AMD Radeon cards. A fork of skuza-oss/vodka; early, tested on an RX 7900 XTX.",
       "language": "Rust",
-      "stars": 537,
+      "stars": 538,
       "topics": [],
       "homepage": null,
       "created_at": "2026-12-11T18:28:51Z",
@@ -603,7 +603,7 @@
       "url": "https://github.com/icodehq/icode-dive",
       "description": "Open-source alternative to OpenAI Skydive: voice-first, local-first computer-use harness with agent voice for Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, Cline, Amp, Qwen Code, Goose, OpenCode and Pi.",
       "language": "Go",
-      "stars": 532,
+      "stars": 535,
       "topics": [
         "chatgpt",
         "claude-code",
@@ -637,7 +637,7 @@
       "url": "https://github.com/TiElixir/blender-anything",
       "description": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
       "language": "Python",
-      "stars": 516,
+      "stars": 529,
       "topics": [
         "3d-reconstruction",
         "agent-skills",
@@ -691,7 +691,7 @@
       "url": "https://github.com/museaigen/awesome-muse-prompts",
       "description": "Curated Muse Image & Muse Video AI prompts with visual previews, sources, structured JSON dataset, and one-click online generation.",
       "language": null,
-      "stars": 468,
+      "stars": 476,
       "topics": [
         "ai-image-prompts",
         "ai-video-prompts",
@@ -725,7 +725,7 @@
       "url": "https://github.com/yushu-ing/MacOverseas",
       "description": "【Mac外区伴侣】专为中国大陆 Mac 打造的原生外区生态体检与解锁启动台（Liquid Glass）",
       "language": "Swift",
-      "stars": 446,
+      "stars": 462,
       "topics": [
         "cat-app",
         "liquid-glass",
@@ -739,26 +739,11 @@
       "reason": "категория неочевидна — решить при редактуре"
     },
     {
-      "full_name": "RitOnchain/awesome-free-fable",
-      "url": "https://github.com/RitOnchain/awesome-free-fable",
-      "description": "Run a free, local coding AI distilled from Fable 5's coding traces: step-by-step setup for llama.cpp, VS Code and OpenCode. No API key.",
-      "language": "Python",
-      "stars": 441,
-      "topics": [
-        "open-source-ai"
-      ],
-      "homepage": "https://x.com/RitOnchain",
-      "created_at": "2026-12-14T10:48:45Z",
-      "rubric": "learn",
-      "rubric_label": "Разобраться и повторить",
-      "reason": "обучающий материал"
-    },
-    {
       "full_name": "os6/nocamera",
       "url": "https://github.com/os6/nocamera",
       "description": "read the color of anything you hold to your macbook's screen, with the camera off",
       "language": "Swift",
-      "stars": 441,
+      "stars": 445,
       "topics": [
         "color",
         "light-sensor",
@@ -776,7 +761,7 @@
       "url": "https://github.com/huizhi-ai/AI-IAM",
       "description": "Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)",
       "language": "Java",
-      "stars": 440,
+      "stars": 445,
       "topics": [
         "ai-agent",
         "apisix",
@@ -796,6 +781,21 @@
       "reason": "ИИ-тематика"
     },
     {
+      "full_name": "RitOnchain/awesome-free-fable",
+      "url": "https://github.com/RitOnchain/awesome-free-fable",
+      "description": "Run a free, local coding AI distilled from Fable 5's coding traces: step-by-step setup for llama.cpp, VS Code and OpenCode. No API key.",
+      "language": "Python",
+      "stars": 441,
+      "topics": [
+        "open-source-ai"
+      ],
+      "homepage": "https://x.com/RitOnchain",
+      "created_at": "2026-12-14T10:48:45Z",
+      "rubric": "learn",
+      "rubric_label": "Разобраться и повторить",
+      "reason": "обучающий материал"
+    },
+    {
       "full_name": "portable-markdown/pmd-rs",
       "url": "https://github.com/portable-markdown/pmd-rs",
       "description": "The reference implementation of Portable Markdown (PMD) in Rust",
@@ -813,7 +813,7 @@
       "url": "https://github.com/teee000/Roll-JEPA",
       "description": "Roll-JEPA achieves 96.7% success across 40 jointly trained LIBERO tasks with a 20M-parameter policy trained in just 2 hours on a single RTX 5090.",
       "language": "Python",
-      "stars": 430,
+      "stars": 431,
       "topics": [],
       "homepage": "",
       "created_at": "2026-12-15T02:20:28Z",
@@ -835,11 +835,26 @@
       "reason": "категория неочевидна — решить при редактуре"
     },
     {
+      "full_name": "IA-pour-adultes/ai-best-video-tool",
+      "url": "https://github.com/IA-pour-adultes/ai-best-video-tool",
+      "description": "Create hot AI photos and videos without all the annoying limits. Realistic results, fast generation, and millions already using it daily. Try now and grab your free credits - https://tinyurl.com/ai-hot-git",
+      "language": null,
+      "stars": 421,
+      "topics": [
+        "uncensored-ai-image-video-generator"
+      ],
+      "homepage": "",
+      "created_at": "2026-12-14T07:54:36Z",
+      "rubric": "vibe",
+      "rubric_label": "Для вайб-кодеров",
+      "reason": "ИИ-тематика"
+    },
+    {
       "full_name": "Lunarion31/Sweep",
       "url": "https://github.com/Lunarion31/Sweep",
       "description": "A free Mac cleaner and storage monitor",
       "language": "Swift",
-      "stars": 409,
+      "stars": 410,
       "topics": [],
       "homepage": null,
       "created_at": "2026-12-13T07:41:12Z",
@@ -852,7 +867,7 @@
       "url": "https://github.com/EschatiaLabs/localdive",
       "description": "The fully local, free and open source alternative to OpenAI Skydive: audio computer use for Mac, Windows and Linux, all on your machine. Talk to your computer. A decision model picks each action,Deixis points and clicks, listens, VoxCPM or a local voice talks back and language model answers. Use all four parts or only the clicker.",
       "language": "Python",
-      "stars": 380,
+      "stars": 383,
       "topics": [
         "ai-agent",
         "computer-use",
@@ -935,7 +950,7 @@
       "url": "https://github.com/ampm801031-ux/ninebot-tft-miui-firmware",
       "description": "九号 TFT 仪表 2.5.15「米系」主题固件归档",
       "language": "Python",
-      "stars": 361,
+      "stars": 363,
       "topics": [
         "bes2003",
         "dashboard",
@@ -957,7 +972,7 @@
       "url": "https://github.com/ycnaFancy/dshlauncher",
       "description": null,
       "language": "C#",
-      "stars": 359,
+      "stars": 363,
       "topics": [],
       "homepage": null,
       "created_at": "2026-12-11T12:37:53Z",
@@ -1028,11 +1043,43 @@
       "reason": "ИИ-тематика"
     },
     {
+      "full_name": "ZSeven-W/craft-flow",
+      "url": "https://github.com/ZSeven-W/craft-flow",
+      "description": "AI-native creative studio for Google Antigravity. Use your Google Flow credits to generate images and videos without an API key or Chrome extension. Edit layers, SVG text and timelines locally. Lyria 4 music is in preview.",
+      "language": "JavaScript",
+      "stars": 351,
+      "topics": [
+        "ai-native",
+        "ai-video",
+        "antigravity",
+        "creative-studio",
+        "flow-music",
+        "gemini",
+        "google-antigravity",
+        "google-flow",
+        "image-generation",
+        "lyria-4",
+        "mcp",
+        "mcp-app",
+        "mcp-server",
+        "music-generation",
+        "open-source",
+        "svg-editor",
+        "video-editing",
+        "video-generation"
+      ],
+      "homepage": "https://finiyang.com",
+      "created_at": "2026-12-14T08:46:08Z",
+      "rubric": "vibe",
+      "rubric_label": "Для вайб-кодеров",
+      "reason": "ИИ-тематика"
+    },
+    {
       "full_name": "felixpy/tailfin",
       "url": "https://github.com/felixpy/tailfin",
       "description": "A WebGPU flight simulator for the browser. Explore Earth, change the weather, and share your favorite flights.",
       "language": "TypeScript",
-      "stars": 350,
+      "stars": 351,
       "topics": [
         "aviation",
         "flight-simulator",
@@ -1115,33 +1162,14 @@
       "reason": "ИИ-тематика"
     },
     {
-      "full_name": "ZSeven-W/craft-flow",
-      "url": "https://github.com/ZSeven-W/craft-flow",
-      "description": "AI-native creative studio for Google Antigravity. Use your Google Flow credits to generate images and videos without an API key or Chrome extension. Edit layers, SVG text and timelines locally. Lyria 4 music is in preview.",
-      "language": "JavaScript",
-      "stars": 349,
-      "topics": [
-        "ai-native",
-        "ai-video",
-        "antigravity",
-        "creative-studio",
-        "flow-music",
-        "gemini",
-        "google-antigravity",
-        "google-flow",
-        "image-generation",
-        "lyria-4",
-        "mcp",
-        "mcp-app",
-        "mcp-server",
-        "music-generation",
-        "open-source",
-        "svg-editor",
-        "video-editing",
-        "video-generation"
-      ],
-      "homepage": "https://finiyang.com",
-      "created_at": "2026-12-14T08:46:08Z",
+      "full_name": "Send-from-my-Claude/AI-book",
+      "url": "https://github.com/Send-from-my-Claude/AI-book",
+      "description": null,
+      "language": null,
+      "stars": 348,
+      "topics": [],
+      "homepage": null,
+      "created_at": "2026-12-16T12:01:38Z",
       "rubric": "vibe",
       "rubric_label": "Для вайб-кодеров",
       "reason": "ИИ-тематика"
@@ -1166,19 +1194,6 @@
       "reason": "категория неочевидна — решить при редактуре"
     },
     {
-      "full_name": "Send-from-my-Claude/AI-book",
-      "url": "https://github.com/Send-from-my-Claude/AI-book",
-      "description": null,
-      "language": null,
-      "stars": 345,
-      "topics": [],
-      "homepage": null,
-      "created_at": "2026-12-16T12:01:38Z",
-      "rubric": "vibe",
-      "rubric_label": "Для вайб-кодеров",
-      "reason": "ИИ-тематика"
-    },
-    {
       "full_name": "matedor159/almacen-mvp",
       "url": "https://github.com/matedor159/almacen-mvp",
       "description": "Gestión de almacén para Windows de MVP Labs. Inventario, movimientos, vales y Excel con uso local gratuito.",
@@ -1196,26 +1211,13 @@
       "url": "https://github.com/cr545l/offidia",
       "description": "A complete note-taking app in a single HTML file. No server, no install, no account, no subscription",
       "language": "JavaScript",
-      "stars": 338,
+      "stars": 342,
       "topics": [],
       "homepage": "https://cr545l.github.io/offidia",
       "created_at": "2026-12-12T06:29:31Z",
       "rubric": "no_code",
       "rubric_label": "Попробуй без кода",
       "reason": "есть сигналы готового продукта"
-    },
-    {
-      "full_name": "yrlmz14/MacOS-on-Raspberry-Pi",
-      "url": "https://github.com/yrlmz14/MacOS-on-Raspberry-Pi",
-      "description": null,
-      "language": "C",
-      "stars": 330,
-      "topics": [],
-      "homepage": null,
-      "created_at": "2026-12-13T12:26:28Z",
-      "rubric": "candidate",
-      "rubric_label": "Нужна проверка",
-      "reason": "категория неочевидна — решить при редактуре"
     }
   ]
 }
