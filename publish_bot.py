@@ -4,11 +4,13 @@
 «GitHub дня» — этап конвейера: РЕДАКТУРА И ПУБЛИКАЦИЯ.
 
 Черновики из data/drafts/ бот отправляет редактору в личку — ровно в
-том виде, в котором их увидит канал, — и под каждым текстом две
-кнопки: «Одобрить» и «Пропустить». «Одобрить» публикует пост не
-сразу, а ставит его в очередь: пост выходит в канал сам, в слот
-своей рубрики. «Пропустить» вычёркивает проект из будущих планов
-дня.
+том виде, в котором их увидит канал, — и под каждым текстом три
+кнопки: «Одобрить», «Изменить» и «Пропустить». «Одобрить» публикует
+пост не сразу, а ставит его в очередь: пост выходит в канал сам, в
+слот своей рубрики. «Изменить» включает режим правки: следующий
+текст редактора в этом чате перезаписывает черновик, а сообщение с
+кнопками обновляется. «Пропустить» вычёркивает проект из будущих
+планов дня.
 
 Слоты публикации (МСК):
     09:00 — «Попробуй без кода»
@@ -27,12 +29,12 @@
 сообщением: конвейер не ломается, просто без картинки.
 
 Своего сервера не нужно: workflow «Бот редактора» каждые 10 минут
-подхватывает нажатия кнопок, а в слоты 09:00 / 14:00 / 19:00 МСК
-публикует одобренное в канал. Workflow «Сбор трендов» каждый час
-с 06:00 до 18:00 МСК спрашивает у режима refill, каким рубрикам
-не хватает черновика, и добирает кандидатов только туда: после
-«Пропустить» замена приходит в течение часа. Нажатия обрабатываются
-только от chat_id редактора: чужим кнопки отвечают отказом.
+подхватывает нажатия кнопок и сообщения редактора, а в слоты
+09:00 / 14:00 / 19:00 МСК публикует одобренное в канал. Workflow
+«Сбор трендов» трижды в день спрашивает у режима refill, каким
+рубрикам не хватает черновика, и добирает кандидатов только туда.
+Нажатия и правки обрабатываются только от chat_id редактора:
+чужим кнопки отвечают отказом.
 
 Запуск:
     python publish_bot.py notify [--force]   # отправить редактору
@@ -102,6 +104,11 @@ RUBRIC_KEYS = {
 # две замены после «Пропустить»). Страхует от завала лички редактора,
 # если рубрика никак не заполняется.
 REFILL_DAILY_LIMIT = 3
+
+# Сколько часов живёт режим правки после нажатия «Изменить». Если
+# редактор передумал и молчит, сессия закрывается сама — чтобы
+# случайное сообщение на следующий день не перезаписало черновик.
+EDIT_TIMEOUT_HOURS = 24
 
 # Порядок показа черновиков в личке — по рубрикам
 RUBRIC_ORDER = {
@@ -215,8 +222,8 @@ def decided_names():
 def parse_draft(path):
     """Шапка — для журнала, текст после первой строки «---» — это пост.
 
-    Хвост «## Служебное» из черновиков этапа 4 отрезается: в канал
-    попадает только сам пост, без служебных пометок.
+    Хвост «## Служебное» отрезается, а из черновиков старого формата —
+    и блок «Ещё сегодня в тренде»: в канал попадает только сам пост.
     """
     with open(path, encoding="utf-8") as f:
         raw = f.read()
@@ -236,7 +243,7 @@ def parse_draft(path):
     except StopIteration:
         body = lines
     for i, ln in enumerate(body):
-        if ln.startswith("## Служебное"):
+        if ln.startswith("## Служебное") or ln.startswith("Ещё сегодня в тренде"):
             body = body[:i]
             break
     while body and body[-1].strip() in ("", "---"):
@@ -285,7 +292,15 @@ def pending_drafts():
 def draft_keyboard(fname):
     return {"inline_keyboard": [[
         {"text": "Одобрить", "callback_data": f"pub|{fname}"},
+        {"text": "Изменить", "callback_data": f"edit|{fname}"},
         {"text": "Пропустить", "callback_data": f"skip|{fname}"},
+    ]]}
+
+
+def cancel_keyboard(fname):
+    """Клавиатура режима правки: только выход из него."""
+    return {"inline_keyboard": [[
+        {"text": "Отмена правки", "callback_data": f"editcancel|{fname}"},
     ]]}
 
 
@@ -342,9 +357,55 @@ def mark_draft(token, chat_id, message_id, is_photo, orig, note):
                {"chat_id": chat_id, "message_id": message_id,
                 "text": (orig + f"\n\n— {note}")[:4000]})
 
+
+def update_draft_post(path, new_post):
+    """Заменить текст поста в черновике, не трогая шапку.
+
+    Шапка (проект, рубрика, режим) нужна журналу решений — она
+    остаётся как была; меняется только то, что после «---».
+    """
+    with open(path, encoding="utf-8") as f:
+        raw = f.read()
+    lines = raw.splitlines()
+    try:
+        start = next(i for i, ln in enumerate(lines) if ln.strip() == "---")
+        header = lines[:start + 1]
+    except StopIteration:
+        header = []
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(header) + f"\n\n{new_post.strip()}\n")
+
+
+def edit_draft_message(token, chat_id, message_id, is_photo, post, keyboard):
+    """Обновить сообщение-черновик: новый текст и новые кнопки.
+
+    Возвращает True, если Telegram подтвердил изменение. Ложь — если
+    обновить не вышло (обычно подпись к фото длиннее 1024 знаков):
+    тогда черновик присылают новым сообщением, а старое помечают.
+    """
+    params = {"chat_id": chat_id, "message_id": message_id,
+              "reply_markup": json.dumps(keyboard)}
+    method, key = (("editMessageCaption", "caption") if is_photo
+                   else ("editMessageText", "text"))
+    params[key] = to_html(post)
+    params["parse_mode"] = "HTML"
+    resp = api(token, method, params)
+    if resp.get("ok"):
+        return True
+    reason = str(resp.get("description", ""))
+    if "parse entities" in reason:   # разметка не понялась — чистый текст
+        params[key] = to_plain(post)
+        params.pop("parse_mode")
+        resp = api(token, method, params)
+        return bool(resp.get("ok"))
+    if "message is not modified" in reason:
+        return True                  # текст не менялся — это не ошибка
+    print(f"  Обновить сообщение не вышло: {reason}")
+    return False
+
 #   Нажатия кнопок
 
-def handle_callback(cb, token, owner):
+def handle_callback(cb, token, owner, state):
     cb_id = cb["id"]
 
     def answer(text=""):
@@ -402,6 +463,8 @@ def handle_callback(cb, token, owner):
                    f"ОДОБРЕНО: выйдет в {when}")
         answer(f"Одобрено, выйдет в {when}")
         print(f"ОДОБРЕН черновик: {info['full_name'] or fname} → {when}")
+        if (state.get("editing") or {}).get("draft") == fname:
+            state.pop("editing", None)   # правка этого черновика уже не нужна
 
     elif action == "skip":
         path = os.path.join(DRAFTS_DIR, fname)
@@ -421,6 +484,52 @@ def handle_callback(cb, token, owner):
                    "ПРОПУЩЕНО: проект исключён из будущих планов")
         answer("Пропущено")
         print(f"ПРОПУЩЕН черновик: {full_name or fname}")
+        if (state.get("editing") or {}).get("draft") == fname:
+            state.pop("editing", None)
+
+    elif action == "edit":
+        # «Изменить»: режим правки — следующий текст редактора в этом
+        # чате перезапишет черновик. Кнопки решения на время правки
+        # снимаются, чтобы под старым текстом не нажать «Одобрить».
+        path = os.path.join(DRAFTS_DIR, fname)
+        if not os.path.isfile(path):
+            answer("Черновик не найден в репозитории")
+            return
+        if any(e.get("draft") == fname for e in load_entries()):
+            answer("По этому черновику уже есть решение")
+            return
+        info = parse_draft(path)
+        state["editing"] = {
+            "draft": fname,
+            "chat_id": chat_id,
+            "message_id": message_id,
+            "is_photo": is_photo,
+            "orig": orig_text,
+            "since": time.time(),
+        }
+        edit_draft_message(token, chat_id, message_id, is_photo,
+                           info["post"], cancel_keyboard(fname))
+        answer("Правка: пришлите полный текст поста сообщением")
+        api(token, "sendMessage", {"chat_id": chat_id, "text":
+            f"Режим правки: {fname}\n\n"
+            "Пришлите следующим сообщением полный текст поста — он "
+            "заменит текущий. Ссылки оформляйте как [текст](адрес). "
+            "Команда /отмена выключает правку."})
+        print(f"ПРАВКА черновика: {fname} — жду текст от редактора")
+
+    elif action == "editcancel":
+        # «Отмена правки»: вернуть кнопки решения и выйти из правки.
+        active = (state.get("editing") or {}).get("draft") == fname
+        if active:
+            state.pop("editing", None)
+        path = os.path.join(DRAFTS_DIR, fname)
+        if os.path.isfile(path):
+            info = parse_draft(path)
+            edit_draft_message(token, chat_id, message_id, is_photo,
+                               info["post"], draft_keyboard(fname))
+        answer("Правка отменена" if active else "Правка уже не активна")
+        if active:
+            print(f"ПРАВКА ОТМЕНЕНА: {fname}")
     else:
         answer()
 
@@ -430,19 +539,22 @@ def process_update(update, token, owner, state):
         state["last_update_id"] = update["update_id"]
     cb = update.get("callback_query")
     if cb:
-        handle_callback(cb, token, owner)
+        handle_callback(cb, token, owner, state)
         return state
     msg = update.get("message")
     if msg and msg.get("chat", {}).get("type") == "private":
         who = msg["chat"]["id"]
-        if str(who) == str(owner):
+        if str(who) != str(owner):
+            print(f"Сообщение от постороннего чата {who} — игнорирую")
+        elif state.get("editing"):
+            return apply_edit_text(token, owner, state,
+                                   (msg.get("text") or "").strip())
+        else:
             api(token, "sendMessage", {"chat_id": who, "text":
                 "Это редакторский бот канала «GitHub дня». Черновики "
                 "приходят сюда после запуска конвейера — под ними кнопки "
-                "«Одобрить» и «Пропустить». Одобренные посты выходят "
-                "в канал сами: 09:00, 14:00 и 19:00 по Москве."})
-        else:
-            print(f"Сообщение от постороннего чата {who} — игнорирую")
+                "«Одобрить», «Изменить» и «Пропустить». Одобренные посты "
+                "выходят в канал сами: 09:00, 14:00 и 19:00 по Москве."})
     return state
 
 
@@ -460,6 +572,85 @@ def drain_updates(token, owner):
             total += 1
         save_json(BOT_STATE, state)
     return total
+
+
+def apply_edit_text(token, owner, state, text):
+    """Сообщение редактора во время правки — новый текст поста.
+
+    Черновик в data/drafts/ перезаписывается, сообщение в личке
+    обновляется (новый текст + кнопки решения), режим правки
+    выключается. Если новый текст не влезает в подпись к фото,
+    черновик присылается заново отдельным сообщением.
+    """
+    edit = state.get("editing") or {}
+    fname = edit.get("draft", "")
+    chat_id = edit.get("chat_id") or owner
+    message_id = edit.get("message_id")
+    is_photo = bool(edit.get("is_photo"))
+    orig = edit.get("orig") or ""
+
+    def reply(txt):
+        api(token, "sendMessage", {"chat_id": owner, "text": txt})
+
+    # Правка не висит вечно: если редактор передумал и молчит дольше
+    # суток, случайное сообщение не должно перезаписать черновик.
+    since = edit.get("since") or 0
+    if time.time() - since > EDIT_TIMEOUT_HOURS * 3600:
+        state.pop("editing", None)
+        reply("Режим правки устарел (прошло больше суток) и закрыт. "
+              "Нажмите «Изменить» заново, если правка ещё нужна.")
+        print(f"ПРАВКА УСТАРЕЛА: {fname}")
+        return state
+
+    if text in ("/cancel", "/отмена"):
+        state.pop("editing", None)
+        path = os.path.join(DRAFTS_DIR, fname)
+        if os.path.isfile(path):
+            info = parse_draft(path)
+            edit_draft_message(token, chat_id, message_id, is_photo,
+                               info["post"], draft_keyboard(fname))
+        reply("Правка отменена — текст черновика не менялся.")
+        print(f"ПРАВКА ОТМЕНЕНА: {fname}")
+        return state
+
+    if text.startswith("/"):
+        reply("Не знаю такой команды. Идёт правка черновика "
+              f"{fname}: пришлите текст поста или команду /отмена.")
+        return state
+
+    if not text:
+        reply("Пришлите текст поста сообщением или команду /отмена.")
+        return state
+
+    path = os.path.join(DRAFTS_DIR, fname)
+    if not os.path.isfile(path):
+        state.pop("editing", None)
+        reply(f"Черновик не найден в репозитории: {fname} — "
+              "правка прервана.")
+        return state
+
+    update_draft_post(path, text)
+    state.pop("editing", None)
+
+    updated = edit_draft_message(token, chat_id, message_id, is_photo,
+                                 text, draft_keyboard(fname))
+    if not updated:
+        # Чаще всего — текст длиннее 1024 знаков и не влезает в
+        # подпись к фото: старое сообщение помечаем, черновик
+        # присылаем новым сообщением.
+        mark_draft(token, chat_id, message_id, is_photo, orig,
+                   "текст изменён — см. новое сообщение ниже")
+        info = parse_draft(path)
+        send_post(token, owner, text, full_name=info["full_name"],
+                  keyboard=draft_keyboard(fname))
+
+    note = "Текст черновика обновлён — проверьте и решайте кнопками."
+    if len(text) > 1024:
+        note += ("\nТекст длиннее 1024 знаков — в канал он уйдёт без "
+                 "карточки, обычным сообщением.")
+    reply(note)
+    print(f"ОТРЕДАКТИРОВАН черновик: {fname}")
+    return state
 
 #   Режимы запуска
 
