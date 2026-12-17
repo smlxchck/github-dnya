@@ -4,17 +4,21 @@
 «GitHub дня» — этап конвейера: ГЕНЕРАЦИЯ ЧЕРНОВИКА ПОСТА.
 
 Берёт свежий data/candidates_*.json (его создаёт collect_trends.py),
-выбирает проект дня (самый быстрорастущий из ещё не опубликованных)
-и просит ИИ написать черновик поста в формате «распаковка».
+составляет план дня — по одному ещё не опубликованному проекту на
+каждую рубрику сетки — и просит ИИ написать черновики постов
+в формате «распаковка». Если в рубрике пусто, её слот закрывается
+лучшим проектом из «кандидатов».
 
 Если ИИ недоступен (нет ключа, кончился лимит, сеть) — конвейер
 НЕ падает: черновик собирается по запасному шаблону из данных
 кандидата и помечается «ФОЛБЭК», чтобы редактор дописал руками.
 
 Запуск:
-    python generate_draft.py               # автопилот: топ по звёздам
-    python generate_draft.py --repo o/r    # черновик по конкретному проекту
-    python generate_draft.py --dry-run     # показать выбор и промпт, ИИ не зовём
+    python generate_draft.py               # день: по посту на каждую рубрику
+    python generate_draft.py --rubrics no_code,vibe
+                                           # только выбранные рубрики
+    python generate_draft.py --repo o/r    # один черновик по конкретному проекту
+    python generate_draft.py --dry-run     # показать выбор и промпты, ИИ не зовём
 
 Переменные окружения (в GitHub Actions подставляются автоматически):
     LLM_API_KEY   — ключ ИИ (Secret). Без ключа сработает фолбэк-шаблон.
@@ -43,6 +47,7 @@ import requests
 LLM_BASE_URL_DEFAULT = "https://api.groq.com/openai/v1"
 LLM_MODEL_DEFAULT = "openai/gpt-oss-120b"
 
+DAILY_RUBRICS = ["no_code", "vibe", "learn"]  # сетка дня: по посту на рубрику
 MENTIONS_COUNT = 3   # сколько коротких упоминаний «ещё сегодня в тренде»
 EMOJI = False        # False = ИИ пишет без эмодзи; True = 2-4 умеренных
 REQUEST_TIMEOUT = 120
@@ -157,6 +162,8 @@ Lumen — конвертер фото в обои для рабочего сто
 
 ПРАВИЛА:
 - Не выдумывай функции и свойства, которых нет в описании.
+- Текст ссылки честно называй, куда она ведёт: «[freefall на GitHub](ссылка)»
+  или «[сайт проекта](ссылка)», без подмены адреса.
 - Объём основного блока (до «---»): до 900 знаков.
 - Markdown-разметку не используй (звёздочки **, решётки #) — чистый
   текст, выделение добавит редактор при публикации.
@@ -193,25 +200,57 @@ def load_posted() -> set:
     return set()
 
 
-def pick_main(candidates: list, posted: set, repo_arg: str):
-    """Выбор проекта дня: по --repo или топ по звёздам среди неопубликованных."""
-    if repo_arg:
+def pick_by_repo(candidates: list, repo_arg: str):
+    """Ручной режим --repo: черновик по конкретному проекту."""
+    for c in candidates:
+        if c["full_name"].lower() == repo_arg.lower():
+            return c, "выбран вручную (--repo)"
+    sys.exit(f"Проект {repo_arg} не найден в сегодняшних кандидатах. "
+             "Проверьте имя или запустите без --repo.")
+
+
+def build_plan(candidates: list, posted: set, rubrics: list) -> list:
+    """План дня: по одному неопубликованному проекту на каждую рубрику.
+
+    Список кандидатов уже отсортирован по звёздам, поэтому «топ в
+    рубрике» — первый подходящий. Если рубрика пуста, слот закрывается
+    лучшим из «кандидатов». Возвращает список пар (проект, как выбрали).
+    """
+    plan, taken = [], set()
+    for rubric in rubrics:
+        proj, how = None, ""
         for c in candidates:
-            if c["full_name"].lower() == repo_arg.lower():
-                return c, "выбран вручную (--repo)"
-        sys.exit(f"Проект {repo_arg} не найден в сегодняшних кандидатах. "
-                 "Проверьте имя или запустите без --repo.")
-    for c in candidates:  # список уже отсортирован по звёздам
-        if c["full_name"] not in posted:
-            return c, "автопилот: топ по звёздам среди неопубликованных"
-    sys.exit("Все сегодняшние кандидаты уже опубликованы. "
-             "Запустите collect_trends.py заново.")
+            if (c["rubric"] == rubric
+                    and c["full_name"] not in posted
+                    and c["full_name"] not in taken):
+                proj, how = c, "автопилот: топ в рубрике"
+                break
+        if proj is None and rubric != "candidate":
+            for c in candidates:      # рубрика пуста — резерв из «кандидатов»
+                if (c["rubric"] == "candidate"
+                        and c["full_name"] not in posted
+                        and c["full_name"] not in taken):
+                    proj, how = c, "резерв из «Кандидатов» (в рубрике пусто)"
+                    break
+        if proj is None:
+            print(f"  {rubric}: неопубликованных кандидатов нет — "
+                  "пост по этой рубрике сегодня не делаем")
+            continue
+        taken.add(proj["full_name"])
+        plan.append((proj, how))
+    return plan
 
 
-def pick_mentions(candidates: list, main: dict, posted: set, n: int) -> list:
-    """Упоминания: до N проектов, по возможности из разных рубрик."""
+def pick_mentions(candidates: list, main: dict, posted: set, n: int,
+                  exclude: set = None) -> list:
+    """Упоминания: до N проектов, по возможности из разных рубрик.
+
+    exclude — сегодняшние главные герои, чтобы проект не попал
+    в ленту дважды за один день.
+    """
+    skip = set(exclude or ()) | {main["full_name"]}
     pool = [c for c in candidates
-            if c["full_name"] != main["full_name"]
+            if c["full_name"] not in skip
             and c["full_name"] not in posted]
     picked, used_rubrics = [], set()
     for c in pool:                      # сначала по одному на рубрику
@@ -329,56 +368,16 @@ def template_draft(main: dict, mentions: list) -> str:
     return "\n".join(lines)
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--repo", default="",
-                        help="конкретный проект, например walidboulanouar/freefall")
-    parser.add_argument("--dry-run", action="store_true",
-                        help="показать выбор и промпт, не вызывая ИИ")
-    args = parser.parse_args()
-
-    cand_path = latest_candidates_file()
-    with open(cand_path, encoding="utf-8") as f:
-        payload = json.load(f)
-    candidates = payload["candidates"]
-    posted = load_posted()
-
-    main_proj, how = pick_main(candidates, posted, args.repo)
-    mentions = pick_mentions(candidates, main_proj, posted, MENTIONS_COUNT)
-    user_prompt = build_user_prompt(main_proj, mentions)
-
-    print(f"Кандидаты из: {cand_path} (всего {len(candidates)})")
-    print(f"Проект дня:   {main_proj['full_name']} "
-          f"({main_proj['stars']} звёзд, {main_proj['rubric_label']}) — {how}")
-    print(f"Упоминания:   "
-          + ", ".join(m["full_name"] for m in mentions))
-
-    if args.dry_run:
-        print("\n--- ПРОМПТ ДЛЯ ИИ (dry-run) ---\n" + user_prompt)
-        return
-
-    # ИИ-черновик, а при любой недоступности ИИ — фолбэк-шаблон
-    try:
-        post = call_llm(user_prompt)
-        model = (os.environ.get("LLM_MODEL", "").strip()
-                 or LLM_MODEL_DEFAULT)
-        mode = f"ИИ-черновик (модель: {model})"
-    except LLMUnavailable as reason:
-        post = template_draft(main_proj, mentions)
-        mode = f"ФОЛБЭК-ШАБЛОН — ИИ недоступен ({reason})"
-        print("\n" + "!" * 72)
-        print(f"ВНИМАНИЕ: ИИ недоступен ({reason}).".center(72))
-        print("Черновик собран по запасному шаблону — "
-              "переведите и допишите его руками.".center(72))
-        print("!" * 72)
-
+def write_draft(main_proj: dict, how: str, mode: str, post: str,
+                candidates: list, posted: set, exclude: set) -> str:
+    """Сохраняет один черновик в data/drafts/ и возвращает путь."""
     os.makedirs(os.path.join("data", "drafts"), exist_ok=True)
     today = dt.date.today().isoformat()
     slug = re.sub(r"[^a-zA-Z0-9._-]", "",
                   main_proj["full_name"].split("/")[-1]) or "project"
     draft_path = os.path.join("data", "drafts", f"draft_{today}_{slug}.md")
     next_top = [c["full_name"] for c in candidates
-                if c["full_name"] != main_proj["full_name"]
+                if c["full_name"] not in exclude
                 and c["full_name"] not in posted][:5]
     draft = (
         f"# Черновик поста — {today}\n\n"
@@ -399,15 +398,94 @@ def main():
     )
     with open(draft_path, "w", encoding="utf-8") as f:
         f.write(draft)
+    return draft_path
 
-    print("\n" + "=" * 72)
-    print("ЧЕРНОВИК ГОТОВ".center(72))
-    print(f"({mode})".center(72))
-    print("=" * 72)
-    print(post)
-    print("=" * 72)
-    print(f"Сохранено: {draft_path}")
-    print("Проверьте текст; публикация — на следующем этапе конвейера.")
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repo", default="",
+                        help="один черновик по конкретному проекту, "
+                             "например walidboulanouar/freefall")
+    parser.add_argument("--rubrics", default=",".join(DAILY_RUBRICS),
+                        help="рубрики дня через запятую (по умолчанию "
+                             + ",".join(DAILY_RUBRICS) + ")")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="показать выбор и промпты, не вызывая ИИ")
+    args = parser.parse_args()
+
+    cand_path = latest_candidates_file()
+    with open(cand_path, encoding="utf-8") as f:
+        payload = json.load(f)
+    candidates = payload["candidates"]
+    posted = load_posted()
+
+    # План дня: по одному проекту на рубрику (или один проект по --repo)
+    if args.repo:
+        main_proj, how = pick_by_repo(candidates, args.repo)
+        plan = [(main_proj, how)]
+    else:
+        rubrics = [r.strip() for r in args.rubrics.split(",") if r.strip()]
+        plan = build_plan(candidates, posted, rubrics)
+        if not plan:
+            sys.exit("Ни в одной рубрике нет неопубликованных кандидатов. "
+                     "Запустите collect_trends.py заново.")
+    taken = {p["full_name"] for p, _ in plan}
+
+    print(f"Кандидаты из: {cand_path} (всего {len(candidates)})")
+    print(f"План дня — {len(plan)} пост(а):")
+    for proj, how in plan:
+        print(f"  - {proj['full_name']} ({proj['stars']} звёзд, "
+              f"{proj['rubric_label']}) — {how}")
+
+    drafts = []
+    for number, (main_proj, how) in enumerate(plan, 1):
+        mentions = pick_mentions(candidates, main_proj, posted,
+                                 MENTIONS_COUNT, exclude=taken)
+        user_prompt = build_user_prompt(main_proj, mentions)
+
+        print(f"\n===== Пост {number} из {len(plan)}: "
+              f"{main_proj['full_name']} — {how} =====")
+        print("Упоминания:   "
+              + ", ".join(m["full_name"] for m in mentions))
+
+        if args.dry_run:
+            print("\n--- ПРОМПТ ДЛЯ ИИ (dry-run) ---\n" + user_prompt)
+            continue
+
+        # ИИ-черновик, а при любой недоступности ИИ — фолбэк-шаблон
+        try:
+            post = call_llm(user_prompt)
+            model = (os.environ.get("LLM_MODEL", "").strip()
+                     or LLM_MODEL_DEFAULT)
+            mode = f"ИИ-черновик (модель: {model})"
+        except LLMUnavailable as reason:
+            post = template_draft(main_proj, mentions)
+            mode = f"ФОЛБЭК-ШАБЛОН — ИИ недоступен ({reason})"
+            print("\n" + "!" * 72)
+            print(f"ВНИМАНИЕ: ИИ недоступен ({reason}).".center(72))
+            print("Черновик собран по запасному шаблону — "
+                  "переведите и допишите его руками.".center(72))
+            print("!" * 72)
+
+        draft_path = write_draft(main_proj, how, mode, post,
+                                 candidates, posted, taken)
+        drafts.append((draft_path, mode))
+
+        print("\n" + "=" * 72)
+        print("ЧЕРНОВИК ГОТОВ".center(72))
+        print(f"({mode})".center(72))
+        print("=" * 72)
+        print(post)
+        print("=" * 72)
+        print(f"Сохранено: {draft_path}")
+
+    if args.dry_run:
+        return
+    print("\n" + "#" * 72)
+    print(f"ИТОГО ЧЕРНОВИКОВ: {len(drafts)}".center(72))
+    for draft_path, mode in drafts:
+        print(f"  - {draft_path}  [{mode}]")
+    print("Проверьте тексты; публикация — на следующем этапе конвейера.")
 
 
 if __name__ == "__main__":
