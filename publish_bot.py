@@ -1,12 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-«GitHub дня» — этап конвейера: РЕДАКТУРА И ПУБЛИКАЦИЯ (этап 5).
+«GitHub дня» — этап конвейера: РЕДАКТУРА И ПУБЛИКАЦИЯ.
 
 Черновики из data/drafts/ бот отправляет редактору в личку — ровно в
 том виде, в котором их увидит канал, — и под каждым текстом две
-кнопки: «Опубликовать» и «Пропустить». «Опубликовать» ставит пост в
-канал, «Пропустить» вычёркивает проект из будущих планов дня.
+кнопки: «Одобрить» и «Пропустить». «Одобрить» публикует пост не
+сразу, а ставит его в очередь: пост выходит в канал сам, в слот
+своей рубрики. «Пропустить» вычёркивает проект из будущих планов
+дня.
+
+Слоты публикации (МСК):
+    09:00 — «Попробуй без кода»
+    14:00 — «Для вайб-кодеров»
+    19:00 — «Разобраться и повторить»
+Если к моменту слота в рубрике ничего не одобрено, выходит любой
+другой одобренный пост — слот не должен оставаться пустым. Если
+одобренного нет совсем, слот просто пропускается: без решения
+человека в канал ничего не выходит.
 
 Каждый пост — не голый текст, а картинка + подпись: GitHub сам
 рисует PNG-карточку (1200x600) для любого репозитория, бот
@@ -15,23 +26,32 @@
 текст не влез или карточка не открылась — пост уходит обычным
 сообщением: конвейер не ломается, просто без картинки.
 
-Своего сервера не нужно: шаг конвейера («Сбор трендов») отправляет
-черновики и ждёт нажатия до 10 минут, а workflow «Бот редактора»
-каждые 10 минут подхватывает нажатия, сделанные позже, — кнопки в
-Telegram не сгорают. Нажатия обрабатываются только от chat_id
-редактора: чужим кнопки отвечают отказом.
+Своего сервера не нужно: workflow «Бот редактора» каждые 10 минут
+подхватывает нажатия кнопок, а в слоты 09:00 / 14:00 / 19:00 МСК
+публикует одобренное в канал. Workflow «Сбор трендов» каждый час
+с 06:00 до 18:00 МСК спрашивает у режима refill, каким рубрикам
+не хватает черновика, и добирает кандидатов только туда: после
+«Пропустить» замена приходит в течение часа. Нажатия обрабатываются
+только от chat_id редактора: чужим кнопки отвечают отказом.
 
 Запуск:
-    python publish_bot.py notify [--wait 600] [--force]
-                                           # отправить черновики в личку
-                                           # и подождать кнопки
-    python publish_bot.py catchup         # разобрать накопленные нажатия
+    python publish_bot.py notify [--force]   # отправить редактору
+                                           # нерешённые черновики
+    python publish_bot.py catchup         # разобрать накопленные
+                                           # нажатия кнопок
+    python publish_bot.py publish         # слот: опубликовать один
+                                           # одобренный пост (так делает
+                                           # расписание, можно и вручную)
+    python publish_bot.py refill          # каким рубрикам нужен новый
+                                           # черновик — ключи для
+                                           # generate_draft.py --rubrics
     python publish_bot.py whoami          # узнать свой chat_id (один раз)
 
 Переменные окружения (в GitHub Actions подставляются автоматически):
     BOT_TOKEN      — токен бота из @BotFather (Secret)
     OWNER_CHAT_ID  — личный chat_id редактора (Secret)
     CHANNEL_ID     — канал публикации, по умолчанию @github_dnya
+    TELEGRAM_API   — служебный: переопределение API для локальной отладки
 """
 
 import argparse
@@ -46,22 +66,49 @@ import time
 
 import requests
 
-# ======================================================================
+try:
+    from zoneinfo import ZoneInfo
+    MSK = ZoneInfo("Europe/Moscow")
+except Exception:                        # нет базы часовых поясов — UTC+3
+    MSK = dt.timezone(dt.timedelta(hours=3))
+
 #   НАСТРОЙКИ — единственное место, которое вы правите под себя
-# ======================================================================
 
 API_BASE = "https://api.telegram.org"   # сам Telegram (не менять)
 CHANNEL_DEFAULT = "@github_dnya"        # канал, куда уходят посты
-WAIT_DEFAULT = 600                      # сколько секунд ждать нажатие кнопки
 WHOAMI_TIMEOUT = 150                    # сколько секунд ждать /start
 POLL_SLICE = 25                         # длинный опрос кусками, секунд
+
+# Слоты публикации, московское время: рубрика → время выхода в канал.
+# Работает в паре с расписанием workflow «Бот редактора»
+# (cron «0 6,11,16 * * *» UTC = 09:00, 14:00, 19:00 МСК).
+# Посты без слота (например, рубрика «Нужна проверка») выходят в
+# ближайший свободный слот.
+SLOT_BY_RUBRIC = {
+    "Попробуй без кода": "09:00",
+    "Для вайб-кодеров": "14:00",
+    "Разобраться и повторить": "19:00",
+}
+
+# Ключи рубрик, как их называют collect_trends.py и generate_draft.py.
+# Режим refill печатает эти ключи для флага --rubrics генератора.
+RUBRIC_KEYS = {
+    "no_code": "Попробуй без кода",
+    "vibe": "Для вайб-кодеров",
+    "learn": "Разобраться и повторить",
+}
+
+# Максимум кандидатов на одну рубрику за день (утренний черновик плюс
+# две замены после «Пропустить»). Страхует от завала лички редактора,
+# если рубрика никак не заполняется.
+REFILL_DAILY_LIMIT = 3
 
 # Порядок показа черновиков в личке — по рубрикам
 RUBRIC_ORDER = {
     "Попробуй без кода": 0,
     "Для вайб-кодеров": 1,
     "Разобраться и повторить": 2,
-    "Кандидаты": 3,
+    "Нужна проверка": 3,
 }
 
 DRAFTS_DIR = os.path.join("data", "drafts")
@@ -70,6 +117,11 @@ BOT_STATE = os.path.join("data", "bot_state.json")
 
 # Ссылка в формате Telegram: [текст](https://...)
 LINK_RE = re.compile(r"\[([^\]\n]+)\]\((https?://[^)\s]+)\)")
+
+
+def msk_now():
+    """Сейчас по Москве: слоты и даты журнала считаются по МСК."""
+    return dt.datetime.now(MSK)
 
 
 def card_url(full_name):
@@ -86,10 +138,7 @@ def card_url(full_name):
     owner, repo = full_name.split("/", 1)
     return f"https://opengraph.github.com/1/{owner}/{repo}"
 
-
-# ======================================================================
 #   Telegram Bot API — тонкая обёртка
-# ======================================================================
 
 def api(token, method, params, timeout=35):
     """Один вызов Telegram API. Всегда возвращает словарь-ответ."""
@@ -119,10 +168,7 @@ def get_updates(token, offset, timeout):
         return []
     return []
 
-
-# ======================================================================
 #   Файлы данных
-# ======================================================================
 
 def load_json(path, default):
     if os.path.exists(path):
@@ -142,7 +188,7 @@ def save_json(path, data):
 
 
 def load_entries():
-    """Журнал решений: что опубликовано / пропущено."""
+    """Журнал решений: что одобрено / опубликовано / пропущено."""
     entries = load_json(POSTED_LOG, [])
     return entries if isinstance(entries, list) else []
 
@@ -155,14 +201,16 @@ def append_entry(entry):
 
 
 def decided_names():
-    """Проекты, по которым редактор уже принял решение."""
+    """Проекты, по которым редактор уже принял решение.
+
+    Одобренные тоже считаются решёнными: они стоят в очереди на
+    публикацию, и рассылать по ним черновики заново нельзя.
+    """
     return {e.get("full_name") for e in load_entries()
-            if e.get("full_name") and e.get("status") in ("posted", "skipped")}
+            if e.get("full_name")
+            and e.get("status") in ("posted", "skipped", "approved")}
 
-
-# ======================================================================
 #   Черновик: разобрать файл на шапку и чистый текст поста
-# ======================================================================
 
 def parse_draft(path):
     """Шапка — для журнала, текст после первой строки «---» — это пост.
@@ -232,14 +280,11 @@ def pending_drafts():
     drafts.sort(key=lambda d: RUBRIC_ORDER.get(d["rubric_label"], 9))
     return drafts
 
-
-# ======================================================================
 #   Отправка сообщений
-# ======================================================================
 
 def draft_keyboard(fname):
     return {"inline_keyboard": [[
-        {"text": "Опубликовать", "callback_data": f"pub|{fname}"},
+        {"text": "Одобрить", "callback_data": f"pub|{fname}"},
         {"text": "Пропустить", "callback_data": f"skip|{fname}"},
     ]]}
 
@@ -297,10 +342,7 @@ def mark_draft(token, chat_id, message_id, is_photo, orig, note):
                {"chat_id": chat_id, "message_id": message_id,
                 "text": (orig + f"\n\n— {note}")[:4000]})
 
-
-# ======================================================================
 #   Нажатия кнопок
-# ======================================================================
 
 def handle_callback(cb, token, owner):
     cb_id = cb["id"]
@@ -323,11 +365,21 @@ def handle_callback(cb, token, owner):
     orig_text = msg.get("caption") or msg.get("text", "")
 
     if action == "pub":
-        done = next((e for e in load_entries()
-                     if e.get("draft") == fname and e.get("status") == "posted"),
-                    None)
+        # «Одобрить»: пост не публикуется сразу, а встаёт в очередь
+        # на слот своей рубрики (09:00 / 14:00 / 19:00 МСК).
+        entries = load_entries()
+        done = next((e for e in entries
+                     if e.get("draft") == fname
+                     and e.get("status") == "posted"), None)
         if done:
             answer(f"Уже опубликовано: {done.get('url', '')}")
+            return
+        queued = next((e for e in entries
+                       if e.get("draft") == fname
+                       and e.get("status") == "approved"), None)
+        if queued:
+            when = queued.get("slot") or "ближайший свободный слот"
+            answer(f"Уже одобрено — ждёт выхода: {when}")
             return
         path = os.path.join(DRAFTS_DIR, fname)
         if not os.path.isfile(path):
@@ -336,30 +388,20 @@ def handle_callback(cb, token, owner):
             answer(note)
             return
         info = parse_draft(path)
-        channel = os.environ.get("CHANNEL_ID", "").strip() or CHANNEL_DEFAULT
-        resp = send_post(token, channel, info["post"],
-                         full_name=info["full_name"])
-        if not resp.get("ok"):
-            note = f"Не удалось отправить в канал: {resp.get('description')}"
-            mark_draft(token, chat_id, message_id, is_photo, orig_text, note)
-            answer(note)
-            return
-        result = resp["result"]
-        username = result.get("chat", {}).get("username", "github_dnya")
-        url = f"https://t.me/{username}/{result.get('message_id', '')}"
+        slot = SLOT_BY_RUBRIC.get(info["rubric_label"], "")
         append_entry({
-            "date": dt.date.today().isoformat(),
+            "date": msk_now().date().isoformat(),
             "full_name": info["full_name"],
             "rubric_label": info["rubric_label"],
-            "status": "posted",
+            "status": "approved",
             "draft": fname,
-            "message_id": result.get("message_id"),
-            "url": url,
+            "slot": slot,
         })
+        when = f"{slot} (МСК)" if slot else "ближайший свободный слот"
         mark_draft(token, chat_id, message_id, is_photo, orig_text,
-                   f"ОПУБЛИКОВАНО: {url}")
-        answer("Опубликовано")
-        print(f"ОПУБЛИКОВАН пост: {info['full_name'] or fname} → {url}")
+                   f"ОДОБРЕНО: выйдет в {when}")
+        answer(f"Одобрено, выйдет в {when}")
+        print(f"ОДОБРЕН черновик: {info['full_name'] or fname} → {when}")
 
     elif action == "skip":
         path = os.path.join(DRAFTS_DIR, fname)
@@ -369,7 +411,7 @@ def handle_callback(cb, token, owner):
             info = parse_draft(path)
             full_name, rubric_label = info["full_name"], info["rubric_label"]
         append_entry({
-            "date": dt.date.today().isoformat(),
+            "date": msk_now().date().isoformat(),
             "full_name": full_name,
             "rubric_label": rubric_label,
             "status": "skipped",
@@ -381,7 +423,6 @@ def handle_callback(cb, token, owner):
         print(f"ПРОПУЩЕН черновик: {full_name or fname}")
     else:
         answer()
-
 
 def process_update(update, token, owner, state):
     """Одно обновление: кнопка или сообщение. Возвращает состояние."""
@@ -398,18 +439,41 @@ def process_update(update, token, owner, state):
             api(token, "sendMessage", {"chat_id": who, "text":
                 "Это редакторский бот канала «GitHub дня». Черновики "
                 "приходят сюда после запуска конвейера — под ними кнопки "
-                "«Опубликовать» и «Пропустить»."})
+                "«Одобрить» и «Пропустить». Одобренные посты выходят "
+                "в канал сами: 09:00, 14:00 и 19:00 по Москве."})
         else:
             print(f"Сообщение от постороннего чата {who} — игнорирую")
     return state
 
 
-# ======================================================================
-#   Режимы запуска
-# ======================================================================
-
-def cmd_notify(token, owner, wait, force):
+def drain_updates(token, owner):
+    """Разобрать все накопленные нажатия кнопок и сообщения."""
     state = load_json(BOT_STATE, {"last_update_id": 0, "notified": []})
+    total = 0
+    while True:
+        updates = get_updates(token, state.get("last_update_id", 0) + 1,
+                             timeout=0)
+        if not updates:
+            break
+        for u in updates:
+            state = process_update(u, token, owner, state)
+            total += 1
+        save_json(BOT_STATE, state)
+    return total
+
+#   Режимы запуска
+
+def cmd_notify(token, owner, force):
+    """Отправить редактору черновики, по которым ещё нет решения.
+
+    Повторно не шлём то, что уже отправляли (список «notified» в
+    bot_state.json); с --force можно прислать заново всё нерешённое.
+    Нажатия кнопок здесь не ждём — их разбирает workflow «Бот
+    редактора» каждые 10 минут (или catchup вручную).
+    """
+    state = load_json(BOT_STATE, {})
+    state.setdefault("last_update_id", 0)
+    state.setdefault("notified", [])
     drafts = pending_drafts()
     fresh = [d for d in drafts if force or d["file"] not in state["notified"]]
 
@@ -437,40 +501,128 @@ def cmd_notify(token, owner, wait, force):
     save_json(BOT_STATE, state)
     if sent == 0:
         sys.exit("Не удалось отправить ни одного черновика — см. ошибки выше.")
-
-    print(f"Отправлено редактору: {sent}. "
-          + (f"Жду нажатие кнопки до {wait} сек..." if wait > 0
-             else "Ожидание кнопок пропущено (--wait 0)."))
-
-    if wait <= 0:
-        print("Нажатия подхватит workflow «Бот редактора» "
-              "(проверяет каждые 10 минут).")
-        return
-    deadline = time.time() + wait
-    while time.time() < deadline:
-        updates = get_updates(token, state.get("last_update_id", 0) + 1,
-                              POLL_SLICE)
-        for u in updates:
-            state = process_update(u, token, owner, state)
-        if updates:
-            save_json(BOT_STATE, state)
-    print("Окно ожидания закрыто. Нажатия, сделанные позже, подхватит "
-          "workflow «Бот редактора» (проверяет каждые 10 минут).")
+    print(f"Отправлено редактору: {sent}. Нажатия кнопок подхватит "
+          "workflow «Бот редактора» — он проверяет каждые 10 минут.")
 
 
 def cmd_catchup(token, owner):
-    state = load_json(BOT_STATE, {"last_update_id": 0, "notified": []})
-    total = 0
-    while True:
-        updates = get_updates(token, state.get("last_update_id", 0) + 1,
-                             timeout=0)
-        if not updates:
-            break
-        for u in updates:
-            state = process_update(u, token, owner, state)
-            total += 1
-        save_json(BOT_STATE, state)
+    total = drain_updates(token, owner)
     print(f"Обработано обновлений: {total}.")
+
+
+def cmd_refill():
+    """Каким рубрикам нужен новый черновик (для «Сбора трендов»).
+
+    Печатает через запятую ключи рубрик (no_code, vibe, learn) — их
+    передают генератору: generate_draft.py --rubrics … Пустой вывод —
+    добирать нечего.
+
+    Рубрика попадает в список, только если по ней нет ни черновика
+    без решения, ни одобренного поста в очереди, слот ещё не прошёл
+    и дневной лимит кандидатов не исчерпан. Так «Пропустить» не
+    оставляет день неполным: замену рубрике приносят в течение часа,
+    пока её слот впереди.
+    """
+    entries = load_entries()
+    covered = {e["rubric_label"] for e in entries
+               if e.get("status") == "approved" and e.get("rubric_label")}
+    covered |= {d["rubric_label"] for d in pending_drafts()
+                if d["rubric_label"]}
+
+    state = load_json(BOT_STATE, {})
+    state.setdefault("last_update_id", 0)
+    state.setdefault("notified", [])
+    today = msk_now().date().isoformat()
+    counts = {k: v for k, v in state.get("refill", {}).items()
+              if isinstance(v, dict) and v.get("date") == today}
+
+    now_hm = msk_now().strftime("%H:%M")
+    keys = []
+    for key, label in RUBRIC_KEYS.items():
+        if label in covered:
+            continue                      # кандидат уже есть
+        if SLOT_BY_RUBRIC.get(label, "23:59") <= now_hm:
+            continue                      # слот сегодня прошёл
+        done = counts.get(key, {}).get("count", 0)
+        if done >= REFILL_DAILY_LIMIT:
+            continue                      # лимит кандидатов на день
+        counts[key] = {"date": today, "count": done + 1}
+        keys.append(key)
+
+    state["refill"] = counts
+    save_json(BOT_STATE, state)
+    if keys:
+        print(",".join(keys))
+    print("Добор: " + (", ".join(keys) if keys else "нечего"),
+          file=sys.stderr)
+
+
+def cmd_publish(token, owner):
+    """Слот публикации: вывести в канал один одобренный пост.
+
+    Так работает расписание workflow «Бот редактора» в 09:00, 14:00
+    и 19:00 МСК (и ручной запуск publish). Порядок выбора:
+      1) пост, чья рубрика соответствует текущему слоту;
+      2) одобренный пост, чей слот уже прошёл (включая вчерашние);
+      3) любой другой одобренный — слот не должен пустовать.
+    Внутри пункта — кто раньше одобрен, тот раньше выходит.
+    Одобренных постов нет совсем → слот пропускается без публикации.
+    """
+    pressed = drain_updates(token, owner)
+    print(f"Нажатий обработано перед слотом: {pressed}.")
+
+    now = msk_now()
+    now_hm = now.strftime("%H:%M")
+    today = now.date().isoformat()
+    current = max((s for s in SLOT_BY_RUBRIC.values() if s <= now_hm),
+                  default=None)
+
+    entries = load_entries()
+    approved = [e for e in entries
+                if e.get("status") == "approved" and e.get("draft")]
+    if not approved:
+        print("Одобренных постов нет — слот пропущен.")
+        return
+
+    def order(entry):
+        slot = entry.get("slot") or ""
+        if slot and slot == current:
+            return 0                      # пост этого слота (своя рубрика)
+        if not slot or slot <= now_hm or (entry.get("date") or "") < today:
+            return 1                      # слот прошёл / без слота
+        return 2                          # досрочная выдача из другой рубрики
+
+    target = sorted(approved, key=order)[0]
+
+    path = os.path.join(DRAFTS_DIR, target["draft"])
+    if not os.path.isfile(path):
+        print(f"Черновик не найден в репозитории: {target['draft']} — "
+              "запись остаётся в очереди, попробую в следующий слот.")
+        return
+    info = parse_draft(path)
+    channel = os.environ.get("CHANNEL_ID", "").strip() or CHANNEL_DEFAULT
+    resp = send_post(token, channel, info["post"],
+                     full_name=info["full_name"])
+    if not resp.get("ok"):
+        print(f"Не удалось отправить в канал: {resp.get('description')}")
+        return
+    result = resp["result"]
+    username = result.get("chat", {}).get("username", "")
+    url = (f"https://t.me/{username}/{result.get('message_id', '')}"
+           if username else "")
+    target.update({
+        "status": "posted",
+        "posted_at": now.isoformat(timespec="seconds"),
+        "message_id": result.get("message_id"),
+        "url": url,
+    })
+    save_json(POSTED_LOG, entries)
+    print(f"ОПУБЛИКОВАН пост (слот {current or now_hm} МСК): "
+          f"{info['full_name'] or target['draft']}"
+          + (f" → {url}" if url else ""))
+    if url:
+        api(token, "sendMessage",
+            {"chat_id": owner, "text": f"Опубликовано: {url}"})
 
 
 def cmd_whoami(token):
@@ -500,27 +652,30 @@ def cmd_whoami(token):
     print("Не дождался сообщения. Откройте чат с ботом, нажмите START")
     print("и запустите этот шаг ещё раз.")
 
-
-# ======================================================================
 #   Точка входа
-# ======================================================================
 
 def main():
     parser = argparse.ArgumentParser(
         description="«GitHub дня», этап 5: черновики в личку, публикация "
-                    "по кнопке.")
+                    "по слотам 09:00 / 14:00 / 19:00 МСК.")
     parser.add_argument("mode",
-                         choices=["notify", "catchup", "whoami"],
-                         help="notify — отправить черновики и ждать кнопки; "
-                              "catchup — разобрать накопленные нажатия; "
-                              "whoami — узнать chat_id редактора")
-    parser.add_argument("--wait", type=int, default=WAIT_DEFAULT,
-                        help="сколько секунд ждать нажатие кнопки "
-                             "(по умолчанию 600)")
+                         choices=["notify", "catchup", "refill", "publish",
+                                  "whoami"],
+                         help="notify — отправить редактору нерешённые "
+                              "черновики; catchup — разобрать накопленные "
+                              "нажатия; refill — каким рубрикам нужен новый "
+                              "черновик; publish — слот: опубликовать "
+                              "одобренный пост; whoami — узнать chat_id "
+                              "редактора")
     parser.add_argument("--force", action="store_true",
                         help="отправить повторно даже уже отправленные "
                              "черновики")
     args = parser.parse_args()
+
+    # refill — чисто локальная проверка данных, секреты Telegram не нужны
+    if args.mode == "refill":
+        cmd_refill()
+        return
 
     token = os.environ.get("BOT_TOKEN", "").strip()
     owner = os.environ.get("OWNER_CHAT_ID", "").strip()
@@ -542,7 +697,9 @@ def main():
               "как OWNER_CHAT_ID.")
         return
     if args.mode == "notify":
-        cmd_notify(token, owner, max(0, args.wait), args.force)
+        cmd_notify(token, owner, args.force)
+    elif args.mode == "publish":
+        cmd_publish(token, owner)
     else:
         cmd_catchup(token, owner)
 
