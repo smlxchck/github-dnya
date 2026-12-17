@@ -48,7 +48,6 @@ LLM_BASE_URL_DEFAULT = "https://api.groq.com/openai/v1"
 LLM_MODEL_DEFAULT = "openai/gpt-oss-120b"
 
 DAILY_RUBRICS = ["no_code", "vibe", "learn"]  # сетка дня: по посту на рубрику
-MENTIONS_COUNT = 3   # сколько коротких упоминаний «ещё сегодня в тренде»
 EMOJI = False        # False = ИИ пишет без эмодзи; True = 2-4 умеренных
 REQUEST_TIMEOUT = 120
 LLM_ATTEMPTS = 2     # попыток обращения к ИИ, потом фолбэк-шаблон
@@ -100,14 +99,9 @@ def project_age_days(c: dict) -> int:
                    - dt.date.fromisoformat(c["created_at"][:10])).days)
 
 
-def build_user_prompt(main: dict, mentions: list) -> str:
-    """Собирает задание для ИИ: главный проект + короткие упоминания."""
+def build_user_prompt(main: dict) -> str:
+    """Собирает задание для ИИ: один проект дня, один пост о нём."""
     age_days = project_age_days(main)
-    mention_lines = "\n".join(
-        f"- {m['full_name']} | звёзды: {m['stars']} | описание (EN): "
-        f"{m['description'] or 'нет'} | ссылка: {m['url']}"
-        for m in mentions
-    )
     emoji_rule = (
         "Эмодзи не используй совсем, кроме, возможно, стрелки →."
         if not EMOJI else
@@ -144,9 +138,6 @@ def build_user_prompt(main: dict, mentions: list) -> str:
      Срок считай строго по возрасту репозитория из данных выше.
      Образец: «16,5 тыс. звёзд за двое суток — сейчас это один из
      самых быстрорастущих проектов на GitHub».
-3. Разделитель «---», затем блок «Ещё сегодня в тренде:» — по одной
-   строке на каждый проект из списка ниже, формат:
-   «- [Имя](ссылка проекта из списка) — суть по-русски в 3-6 словах».
 
 ОБРАЗЕЦ ТОНА (не копируй факты, только стиль):
 Lumen — конвертер фото в обои для рабочего стола. Кидаешь картинку,
@@ -157,17 +148,12 @@ Lumen — конвертер фото в обои для рабочего сто
 [Lumen на GitHub](ссылка). 3,2 тыс. звёзд за три дня — для нишевой
 утилиты это очень бодро.
 
-ПРОЕКТЫ ДЛЯ УПОМИНАНИЙ:
-{mention_lines or "- (упоминаний нет)"}
-
 ПРАВИЛА:
 - Не выдумывай функции и свойства, которых нет в описании.
 - Текст ссылки честно называй, куда она ведёт: «[freefall на GitHub](ссылка)»
   или «[сайт проекта](ссылка)», без подмены адреса.
-- Объём основного блока (до «---»): до 700 знаков.
-- Весь пост целиком, вместе с блоком упоминаний, — не длиннее
-  1000 знаков: в Telegram текст поста идёт подписью к картинке,
-  а там лимит 1024 знака.
+- Объём поста — не длиннее 1000 знаков: в Telegram текст поста
+  идёт подписью к картинке, а там лимит 1024 знака.
 - Markdown-разметку не используй (звёздочки **, решётки #) — чистый
   текст, выделение добавит редактор при публикации.
 - {emoji_rule}
@@ -244,32 +230,6 @@ def build_plan(candidates: list, posted: set, rubrics: list) -> list:
     return plan
 
 
-def pick_mentions(candidates: list, main: dict, posted: set, n: int,
-                  exclude: set = None) -> list:
-    """Упоминания: до N проектов, по возможности из разных рубрик.
-
-    exclude — сегодняшние главные герои, чтобы проект не попал
-    в ленту дважды за один день.
-    """
-    skip = set(exclude or ()) | {main["full_name"]}
-    pool = [c for c in candidates
-            if c["full_name"] not in skip
-            and c["full_name"] not in posted]
-    picked, used_rubrics = [], set()
-    for c in pool:                      # сначала по одному на рубрику
-        if c["rubric"] not in used_rubrics:
-            picked.append(c)
-            used_rubrics.add(c["rubric"])
-            if len(picked) >= n:
-                return picked
-    for c in pool:                      # добираем по звёздам
-        if len(picked) >= n:
-            break
-        if c["full_name"] not in {p["full_name"] for p in picked}:
-            picked.append(c)
-    return picked
-
-
 def strip_code_fences(text: str) -> str:
     """Убирает ```-ограждения, если модель обернула ответ в блок кода."""
     m = re.match(r"^```[a-zA-Z]*\s*\n?(.*?)\n?\s*```\s*$", text, re.DOTALL)
@@ -340,7 +300,7 @@ def call_llm(user_prompt: str) -> str:
     raise LLMUnavailable(last_reason or "неизвестная ошибка")
 
 
-def template_draft(main: dict, mentions: list) -> str:
+def template_draft(main: dict) -> str:
     """Запасной черновик без ИИ — собирается из одних данных кандидата."""
     name = main["full_name"].split("/")[-1]
     desc = main["description"] or "описания на GitHub нет — добавить руками"
@@ -361,13 +321,7 @@ def template_draft(main: dict, mentions: list) -> str:
         f"Как попробовать: [{main['url']}]({main['url']})",
         f"Скорость: {main['stars']} звёзд за {project_age_days(main)} дн. "
         "с момента появления репозитория.",
-        "",
-        "---",
-        "",
-        "Ещё сегодня в тренде:",
     ]
-    lines += [f"- [{m['full_name']}]({m['url']}) — {m['stars']} звёзд"
-              for m in mentions] or ["- (кандидатов не осталось)"]
     return "\n".join(lines)
 
 
@@ -454,7 +408,6 @@ def main():
         if not plan:
             sys.exit("Ни в одной рубрике нет неопубликованных кандидатов. "
                      "Запустите collect_trends.py заново.")
-    taken = {p["full_name"] for p, _ in plan}
 
     print(f"Кандидаты из: {cand_path} (всего {len(candidates)})")
     print(f"План дня — {len(plan)} пост(а):")
@@ -464,14 +417,10 @@ def main():
 
     drafts = []
     for number, (main_proj, how) in enumerate(plan, 1):
-        mentions = pick_mentions(candidates, main_proj, posted,
-                                 MENTIONS_COUNT, exclude=taken)
-        user_prompt = build_user_prompt(main_proj, mentions)
+        user_prompt = build_user_prompt(main_proj)
 
         print(f"\n===== Пост {number} из {len(plan)}: "
               f"{main_proj['full_name']} — {how} =====")
-        print("Упоминания:   "
-              + ", ".join(m["full_name"] for m in mentions))
 
         if args.dry_run:
             print("\n--- ПРОМПТ ДЛЯ ИИ (dry-run) ---\n" + user_prompt)
@@ -484,7 +433,7 @@ def main():
                      or LLM_MODEL_DEFAULT)
             mode = f"ИИ-черновик (модель: {model})"
         except LLMUnavailable as reason:
-            post = template_draft(main_proj, mentions)
+            post = template_draft(main_proj)
             mode = f"ФОЛБЭК-ШАБЛОН — ИИ недоступен ({reason})"
             print("\n" + "!" * 72)
             print(f"ВНИМАНИЕ: ИИ недоступен ({reason}).".center(72))
