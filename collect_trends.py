@@ -23,9 +23,7 @@ import sys
 
 import requests
 
-# ======================================================================
 #   НАСТРОЙКИ — единственное место, которое вы правите под себя
-# ======================================================================
 
 DAYS_WINDOW = 7    # ищем репозитории, созданные за последние N дней
 MIN_STARS = 50     # минимальный порог звёзд
@@ -66,10 +64,6 @@ PRODUCT_KEYWORDS = [
     "gui", "desktop", "browser", "player", "editor", "launcher",
     "vpn", "client", "wallpaper", "enhanced fork", "alternative to",
 ]
-
-# ======================================================================
-#   Дальше код этапа — правьте только если понимаете, что делаете
-# ======================================================================
 
 API_URL = "https://api.github.com/search/repositories"
 DATA_DIR = "data"
@@ -157,11 +151,22 @@ def classify(repo: dict):
 
 
 def load_posted() -> set:
-    """Лог опубликованного — чтобы не писать про одно и то же дважды."""
+    """Лог решений — чтобы не предлагать одно и то же дважды.
+
+    Журнал бывает двух форматов: старый — список имён проектов,
+    новый — список записей с полями (full_name, status, ...).
+    Понимаем оба: всё, по чему редактор уже принял решение
+    (одобрено, опубликовано, пропущено), в кандидаты не
+    возвращается.
+    """
     path = os.path.join(DATA_DIR, "posted_log.json")
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
-            return set(json.load(f))
+            data = json.load(f)
+        if isinstance(data, list):
+            # совместимость: список имён или список записей
+            return {x if isinstance(x, str) else x.get("full_name", "")
+                    for x in data}
     return set()
 
 
@@ -169,14 +174,15 @@ def main():
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     if not token:
         print("Токен GITHUB_TOKEN не задан — работаем без него "
-              "(лимиты ниже, но для одного запуска в день хватает).")
+              "(лимиты ниже, но для ежечасного конвейера хватает).")
 
     items = fetch_candidates(token)
     print(f"GitHub вернул {len(items)} репозиториев.\n")
 
     posted = load_posted()
     if posted:
-        print(f"Пропускаю {len(posted)} уже опубликованных (по posted_log.json).")
+        print(f"Пропускаю {len(posted)} проектов, по которым уже "
+              "есть решение (по posted_log.json).")
 
     candidates, skipped = [], 0
     for repo in items:
