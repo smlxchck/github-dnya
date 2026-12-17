@@ -1,12 +1,17 @@
 name: Бот редактора
 
-# Этап 5 конвейера: публикация постов по нажатию кнопки в личке.
+# Этап 5 конвейера: черновики в личке, публикация по слотам.
 #
-# По расписанию — каждые 10 минут — подхватывает нажатия кнопок
-# «Опубликовать» / «Пропустить», сделанные после того, как шаг
-# «Сбор трендов» закрыл своё окно ожидания. Вручную можно:
+# По расписанию:
+#   каждые 10 минут — catchup: разбирает нажатия кнопок «Одобрить» /
+#     «Пропустить» и сразу записывает решения в журнал;
+#   06:00, 11:00, 16:00 UTC (09:00, 14:00, 19:00 МСК) — publish:
+#     выводит в канал один одобренный пост — слот рубрики,
+#     а если в ней ничего не одобрено, из другой рубрики.
+# Вручную можно:
 #   catchup — разобрать накопленные нажатия прямо сейчас;
 #   notify  — повторно прислать нерешённые черновики в личку;
+#   publish — опубликовать одобренный пост вне расписания;
 #   whoami  — узнать свой chat_id (один раз, при настройке).
 
 on:
@@ -19,9 +24,13 @@ on:
           - catchup
           - notify
           - whoami
+          - publish
         default: catchup
   schedule:
+    # каждые 10 минут — разобрать нажатия кнопок
     - cron: "*/10 * * * *"
+    # слоты публикаций: 09:00 / 14:00 / 19:00 МСК (МСК = UTC+3)
+    - cron: "0 6,11,16 * * *"
 
 permissions:
   contents: write
@@ -51,7 +60,11 @@ jobs:
       - name: Определить режим
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            echo "MODE=catchup" >> $GITHUB_ENV
+            if [ "${{ github.event.schedule }}" = "*/10 * * * *" ]; then
+              echo "MODE=catchup" >> $GITHUB_ENV
+            else
+              echo "MODE=publish" >> $GITHUB_ENV
+            fi
           else
             echo "MODE=${{ inputs.action }}" >> $GITHUB_ENV
           fi
@@ -62,11 +75,11 @@ jobs:
           OWNER_CHAT_ID: ${{ secrets.OWNER_CHAT_ID }}
           CHANNEL_ID: ${{ vars.CHANNEL_ID }}
         run: |
-          if [ "$MODE" = "notify" ]; then
-            python publish_bot.py notify --wait 600 --force
-          else
-            python publish_bot.py "$MODE"
-          fi
+          case "$MODE" in
+            notify)  python publish_bot.py notify --force ;;
+            publish) python publish_bot.py publish ;;
+            *)       python publish_bot.py "$MODE" ;;
+          esac
 
       # Журнал решений (posted_log.json) и смещение бота (bot_state.json)
       # сохраняем в репозиторий — это защита от повторов и «память» бота.
