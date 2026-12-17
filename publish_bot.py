@@ -24,6 +24,10 @@
 Каждый пост — не голый текст, а картинка + подпись: GitHub сам
 рисует PNG-карточку (1200x600) для любого репозитория, бот
 прикладывает её фото, а текст поста делает подписью к ней.
+Финальная строка поста — всегда красивая ссылка на репозиторий
+«Репозиторий: [owner/name](ссылка)», а у текстовых сообщений
+превью ссылок отключено, чтобы Telegram не рисовал серые окна
+с предпросмотром.
 Подпись к фото в Telegram ограничена 1024 знаками, поэтому если
 текст не влез или карточка не открылась — пост уходит обычным
 сообщением: конвейер не ломается, просто без картинки.
@@ -286,6 +290,26 @@ def to_plain(text):
     return LINK_RE.sub(lambda m: f"{m.group(1)} ({m.group(2)})", text)
 
 
+def ensure_repo_footer(post, full_name):
+    """Гарантировать финальную строку со ссылкой на репозиторий.
+
+    Генератор черновиков заканчивает каждый пост строкой
+    «Репозиторий: [owner/name](ссылка)» — красивая ссылка вместо
+    голого адреса, чтобы Telegram не рисовал превью. Здесь —
+    страховка для черновиков старого формата и текстов,
+    отредактированных вручную: если ссылки на репозиторий в посте
+    нет совсем, дописываем строку в конец. Если ссылка уже есть
+    (вплетена в предложение или оставлена внизу) — не трогаем.
+    """
+    full_name = (full_name or "").strip().strip("/")
+    if not full_name or "/" not in full_name:
+        return post
+    url = f"https://github.com/{full_name}"
+    if url in post:
+        return post
+    return f"{post.rstrip()}\n\nРепозиторий: [{full_name}]({url})"
+
+
 def pending_drafts():
     """Черновики без решения редактора; при дубле проекта — свежайший."""
     if not os.path.isdir(DRAFTS_DIR):
@@ -327,8 +351,11 @@ def send_post(token, chat_id, post, full_name="", keyboard=None):
     Сначала пробуем фото с подписью (это и есть вид поста в канале).
     Если не вышло — подпись длиннее 1024 знаков, карточка не открылась,
     Telegram не понял разметку — тем же текстом обычным сообщением:
-    лучше пост без картинки, чем никакого.
+    лучше пост без картинки, чем никакого. У текстового сообщения
+    превью ссылок выключено: без него Telegram рисует под постом
+    серое окно с предпросмотром первой ссылки.
     """
+    post = ensure_repo_footer(post, full_name)
     photo = card_url(full_name)
     if photo:
         params = {"chat_id": chat_id, "photo": photo,
@@ -347,7 +374,8 @@ def send_post(token, chat_id, post, full_name="", keyboard=None):
                 return resp
         print(f"  Карточка не прицепилась ({reason}) — отправляю текстом")
 
-    params = {"chat_id": chat_id, "text": to_html(post), "parse_mode": "HTML"}
+    params = {"chat_id": chat_id, "text": to_html(post), "parse_mode": "HTML",
+              "link_preview_options": {"is_disabled": True}}
     if keyboard:
         params["reply_markup"] = json.dumps(keyboard)
     resp = api(token, "sendMessage", params)
@@ -372,7 +400,8 @@ def mark_draft(token, chat_id, message_id, is_photo, orig, note):
                     "caption": f"{head}\n\n— {note}"[:1000]})
     return api(token, "editMessageText",
                {"chat_id": chat_id, "message_id": message_id,
-                "text": (orig + f"\n\n— {note}")[:4000]})
+                "text": (orig + f"\n\n— {note}")[:4000],
+                "link_preview_options": {"is_disabled": True}})
 
 
 def update_draft_post(path, new_post):
@@ -406,6 +435,9 @@ def edit_draft_message(token, chat_id, message_id, is_photo, post, keyboard):
                    else ("editMessageText", "text"))
     params[key] = to_html(post)
     params["parse_mode"] = "HTML"
+    if not is_photo:
+        # у текстовых сообщений выключаем превью ссылок — как при отправке
+        params["link_preview_options"] = {"is_disabled": True}
     resp = api(token, method, params)
     if resp.get("ok"):
         return True
@@ -646,6 +678,11 @@ def apply_edit_text(token, owner, state, text):
               "правка прервана.")
         return state
 
+    # финальная строка со ссылкой на репозиторий — часть формата
+    # поста: дописываем и в отредактированный вручную текст
+    info = parse_draft(path)
+    text = ensure_repo_footer(text, info["full_name"])
+
     update_draft_post(path, text)
     state.pop("editing", None)
 
@@ -657,7 +694,6 @@ def apply_edit_text(token, owner, state, text):
         # присылаем новым сообщением.
         mark_draft(token, chat_id, message_id, is_photo, orig,
                    "текст изменён — см. новое сообщение ниже")
-        info = parse_draft(path)
         send_post(token, owner, text, full_name=info["full_name"],
                   keyboard=draft_keyboard(fname))
 
