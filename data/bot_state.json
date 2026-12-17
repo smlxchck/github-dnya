@@ -1,15 +1,22 @@
 {
   "last_update_id": 0,
   "notified": [
-    "draft_2026-12-17_11charts-app.md",
     "draft_2026-12-17_humanoit.md",
-    "draft_2026-12-17_keytremor.md",
-    "draft_2026-12-17_DeskDive.md",
     "draft_2026-12-17_freefall.md",
-    "draft_2026-12-17_opensky.md",
-    "draft_2026-12-17_awesome-gpt-6.3-astra.md",
-    "draft_2026-12-17_awesome-muse-prompts.md",
     "draft_2026-12-17_cpp-3d-styles.md"
   ],
-  "refill": {}
+  "refill": {
+    "no_code": {
+      "date": "2026-12-17",
+      "count": 1
+    },
+    "vibe": {
+      "date": "2026-12-17",
+      "count": 1
+    },
+    "learn": {
+      "date": "2026-12-17",
+      "count": 1
+    }
+  }
 }
