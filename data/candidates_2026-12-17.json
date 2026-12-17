@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-17T20:46:56",
+    "generated_at": "2026-12-17T21:06:00",
     "params": {
       "days_window": 7,
       "min_stars": 50,
@@ -21,7 +21,7 @@
       "url": "https://github.com/walidboulanouar/freefall",
       "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "language": "Python",
-      "stars": 25187,
+      "stars": 25240,
       "topics": [
         "ai-agent",
         "claude",
@@ -53,7 +53,7 @@
       "url": "https://github.com/saadkamal/opensky",
       "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
       "language": "JavaScript",
-      "stars": 4655,
+      "stars": 4661,
       "topics": [
         "ai-agent",
         "chatgpt",
@@ -110,7 +110,7 @@
       "url": "https://github.com/anomalyco/blood",
       "description": "A safe systems programming language with zero unsafe, typed effects, value semantics, and a self-hosting compiler.",
       "language": null,
-      "stars": 2367,
+      "stars": 2369,
       "topics": [
         "algebraic-effects",
         "blood",
@@ -144,7 +144,7 @@
       "url": "https://github.com/petergpt/cpp-3d-styles",
       "description": "Explore 630 animation styles and 15 longer films. Find a look, study a shot and adapt the C++ to a new scene.",
       "language": "C++",
-      "stars": 2192,
+      "stars": 2193,
       "topics": [],
       "homepage": "https://cpp-3d-styles.petergostev.chatgpt.site/",
       "created_at": "2026-12-11T16:31:45Z",
@@ -157,7 +157,7 @@
       "url": "https://github.com/lymvista/DeskDive",
       "description": "Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
       "language": "Rust",
-      "stars": 2148,
+      "stars": 2159,
       "topics": [
         "codex",
         "computer-use",
@@ -189,7 +189,7 @@
       "url": "https://github.com/azakhary/humanoit",
       "description": "Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.",
       "language": "JavaScript",
-      "stars": 1526,
+      "stars": 1531,
       "topics": [],
       "homepage": "https://humanoit.dev",
       "created_at": "2026-12-15T16:09:30Z",
@@ -202,7 +202,7 @@
       "url": "https://github.com/SirilLM/siri-llm",
       "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
       "language": "JavaScript",
-      "stars": 1455,
+      "stars": 1458,
       "topics": [],
       "homepage": "https://github.com/SirilLM/siri-llm",
       "created_at": "2026-12-16T14:01:50Z",
@@ -289,7 +289,7 @@
       "url": "https://github.com/nexu-io/opentv",
       "description": "🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view & $100K dramas on ReelShort, DramaBox, ShortMax, PineDrama, 红果 & TikTok.",
       "language": "TypeScript",
-      "stars": 985,
+      "stars": 987,
       "topics": [
         "agent-skills",
         "ai-agents",
@@ -408,7 +408,7 @@
       "url": "https://github.com/lmdk321321/AI-API-Gateway-Rankings",
       "description": "AI API gateway ranking · OpenAI API reseller · Claude API relay · cheapest OpenAI API gateway · Claude API discount · AI API proxy ranking · GPT API gateway worldwide · Codex API gateway · Claude Code API relay · AI API gateway comparison · best AI API gateways · AI API provider rankings · third-party AI API providers · LLM API provider comparison ",
       "language": "HTML",
-      "stars": 818,
+      "stars": 820,
       "topics": [],
       "homepage": "",
       "created_at": "2026-12-11T07:08:41Z",
@@ -463,7 +463,7 @@
       "url": "https://github.com/ds-kimi/keytremor",
       "description": "Your MacBook can feel what you type: reads keystrokes from the built-in motion sensor (accelerometer + gyroscope). A browser game, the full evaluation, and defenses.",
       "language": "Python",
-      "stars": 685,
+      "stars": 687,
       "topics": [
         "accelerometer",
         "apple-silicon",
@@ -502,7 +502,7 @@
       "url": "https://github.com/naklecha/caramel-2",
       "description": "Caramel-2, a voice model that runs on your MacBook",
       "language": "Python",
-      "stars": 660,
+      "stars": 663,
       "topics": [],
       "homepage": "",
       "created_at": "2026-12-16T01:37:29Z",
@@ -515,7 +515,7 @@
       "url": "https://github.com/flowith-ai/awesome-gpt-6.3-astra",
       "description": "2,908 things people made with GPT-6.3 Astra on X, with covers, MP4s and how they were made, plus 46 resources. Updated as new works appear. Agents can search it with the included skill.",
       "language": "JavaScript",
-      "stars": 623,
+      "stars": 627,
       "topics": [
         "agent-skills",
         "ai-video",
@@ -541,6 +541,19 @@
       "reason": "обучающий материал"
     },
     {
+      "full_name": "xzx34/PaperDraw",
+      "url": "https://github.com/xzx34/PaperDraw",
+      "description": "PaperDraw is a harness for drawing the figures and tables of research papers, operated by agents such as Claude Code and Codex",
+      "language": "Python",
+      "stars": 594,
+      "topics": [],
+      "homepage": "",
+      "created_at": "2026-12-16T21:50:17Z",
+      "rubric": "vibe",
+      "rubric_label": "Для вайб-кодеров",
+      "reason": "ИИ-тематика"
+    },
+    {
       "full_name": "Intelfy-Co/virality-skills",
       "url": "https://github.com/Intelfy-Co/virality-skills",
       "description": "Agent skills for making games people click on, built on Intelfy's free game data API. First up: Roblox thumbnails and icons from what the top games in your niche do.",
@@ -560,24 +573,11 @@
       "reason": "ИИ-тематика"
     },
     {
-      "full_name": "xzx34/PaperDraw",
-      "url": "https://github.com/xzx34/PaperDraw",
-      "description": "PaperDraw is a harness for drawing the figures and tables of research papers, operated by agents such as Claude Code and Codex",
-      "language": "Python",
-      "stars": 589,
-      "topics": [],
-      "homepage": "",
-      "created_at": "2026-12-16T21:50:17Z",
-      "rubric": "vibe",
-      "rubric_label": "Для вайб-кодеров",
-      "reason": "ИИ-тематика"
-    },
-    {
       "full_name": "TiElixir/blender-anything",
       "url": "https://github.com/TiElixir/blender-anything",
       "description": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
       "language": "Python",
-      "stars": 556,
+      "stars": 564,
       "topics": [
         "3d-reconstruction",
         "agent-skills",
@@ -653,6 +653,27 @@
       "reason": "ИИ-тематика"
     },
     {
+      "full_name": "museaigen/awesome-muse-prompts",
+      "url": "https://github.com/museaigen/awesome-muse-prompts",
+      "description": "Curated Muse Image & Muse Video AI prompts with visual previews, sources, structured JSON dataset, and one-click online generation.",
+      "language": null,
+      "stars": 487,
+      "topics": [
+        "ai-image-prompts",
+        "ai-video-prompts",
+        "awesome-list",
+        "muse-ai",
+        "muse-image",
+        "muse-video",
+        "text-to-video"
+      ],
+      "homepage": "https://museaigen.com/gallery",
+      "created_at": "2026-12-11T06:47:32Z",
+      "rubric": "learn",
+      "rubric_label": "Разобраться и повторить",
+      "reason": "обучающий материал"
+    },
+    {
       "full_name": "bharinosha/portfolio-analysis",
       "url": "https://github.com/bharinosha/portfolio-analysis",
       "description": "Portfolio analysis for US stocks: performance metrics (CAGR, Sharpe, Sortino, max drawdown, Calmar), efficient frontier, max Sharpe and min-vol portfolios, Monte Carlo, risk parity and rebalancing. CLI + Python, live Yahoo Finance prices, no API key.",
@@ -685,27 +706,6 @@
       "rubric": "candidate",
       "rubric_label": "Нужна проверка",
       "reason": "категория неочевидна — решить при редактуре"
-    },
-    {
-      "full_name": "museaigen/awesome-muse-prompts",
-      "url": "https://github.com/museaigen/awesome-muse-prompts",
-      "description": "Curated Muse Image & Muse Video AI prompts with visual previews, sources, structured JSON dataset, and one-click online generation.",
-      "language": null,
-      "stars": 486,
-      "topics": [
-        "ai-image-prompts",
-        "ai-video-prompts",
-        "awesome-list",
-        "muse-ai",
-        "muse-image",
-        "muse-video",
-        "text-to-video"
-      ],
-      "homepage": "https://museaigen.com/gallery",
-      "created_at": "2026-12-11T06:47:32Z",
-      "rubric": "learn",
-      "rubric_label": "Разобраться и повторить",
-      "reason": "обучающий материал"
     },
     {
       "full_name": "yushu-ing/MacOverseas",
@@ -743,7 +743,7 @@
       "url": "https://github.com/os6/nocamera",
       "description": "read the color of anything you hold to your macbook's screen, with the camera off",
       "language": "Swift",
-      "stars": 456,
+      "stars": 458,
       "topics": [
         "color",
         "light-sensor",
@@ -800,7 +800,7 @@
       "url": "https://github.com/chasmlol/reflex2-framewarp-reshade",
       "description": "ReShade add-on that runs NVIDIA Reflex 2 Frame Warp (the runtime THE FINALS ships) in Cyberpunk 2077. No NVIDIA files included.",
       "language": "C++",
-      "stars": 436,
+      "stars": 437,
       "topics": [],
       "homepage": null,
       "created_at": "2026-12-11T00:44:54Z",
@@ -826,7 +826,7 @@
       "url": "https://github.com/teee000/Roll-JEPA",
       "description": "Roll-JEPA achieves 96.7% success across 40 jointly trained LIBERO tasks with a 20M-parameter policy trained in just 2 hours on a single RTX 5090.",
       "language": "Python",
-      "stars": 431,
+      "stars": 432,
       "topics": [],
       "homepage": "",
       "created_at": "2026-12-15T02:20:28Z",
@@ -981,6 +981,28 @@
       "reason": "есть сигналы готового продукта"
     },
     {
+      "full_name": "felixpy/tailfin",
+      "url": "https://github.com/felixpy/tailfin",
+      "description": "A WebGPU flight simulator for the browser. Explore Earth, change the weather, and share your favorite flights.",
+      "language": "TypeScript",
+      "stars": 355,
+      "topics": [
+        "aviation",
+        "flight-simulator",
+        "terrain",
+        "threejs",
+        "typescript",
+        "volumetric-clouds",
+        "web-audio",
+        "webgpu"
+      ],
+      "homepage": null,
+      "created_at": "2026-12-13T13:28:57Z",
+      "rubric": "no_code",
+      "rubric_label": "Попробуй без кода",
+      "reason": "есть сигналы готового продукта"
+    },
+    {
       "full_name": "ZSeven-W/craft-flow",
       "url": "https://github.com/ZSeven-W/craft-flow",
       "description": "AI-native creative studio for Google Antigravity. Use your Google Flow credits to generate images and videos without an API key or Chrome extension. Edit layers, SVG text and timelines locally. Lyria 4 music is in preview.",
@@ -1011,28 +1033,6 @@
       "rubric": "vibe",
       "rubric_label": "Для вайб-кодеров",
       "reason": "ИИ-тематика"
-    },
-    {
-      "full_name": "felixpy/tailfin",
-      "url": "https://github.com/felixpy/tailfin",
-      "description": "A WebGPU flight simulator for the browser. Explore Earth, change the weather, and share your favorite flights.",
-      "language": "TypeScript",
-      "stars": 353,
-      "topics": [
-        "aviation",
-        "flight-simulator",
-        "terrain",
-        "threejs",
-        "typescript",
-        "volumetric-clouds",
-        "web-audio",
-        "webgpu"
-      ],
-      "homepage": null,
-      "created_at": "2026-12-13T13:28:57Z",
-      "rubric": "no_code",
-      "rubric_label": "Попробуй без кода",
-      "reason": "есть сигналы готового продукта"
     },
     {
       "full_name": "LightningTruss/Uncensored-AI-Generation",
