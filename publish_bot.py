@@ -217,6 +217,23 @@ def decided_names():
             if e.get("full_name")
             and e.get("status") in ("posted", "skipped", "approved")}
 
+
+def prune_notified(state):
+    """Забыть черновики из «notified», которых больше нет в data/drafts.
+
+    Редактор может удалить черновики прямо в репозитории — например,
+    чтобы конвейер сгенерировал их заново с исправленным текстом.
+    Пока имя удалённого файла остаётся в списке «отправленных», бот
+    молчит: он считает, что этот черновик редактору уже приходил. Так
+    же может получиться с пересозданным файлом того же имени: refill
+    чистит список до генерации, и новый черновик уходит в личку.
+    Возвращает, сколько имён забыто.
+    """
+    names = state.get("notified") or []
+    left = [n for n in names if os.path.isfile(os.path.join(DRAFTS_DIR, n))]
+    state["notified"] = left
+    return len(names) - len(left)
+
 #   Черновик: разобрать файл на шапку и чистый текст поста
 
 def parse_draft(path):
@@ -665,6 +682,9 @@ def cmd_notify(token, owner, force):
     state = load_json(BOT_STATE, {})
     state.setdefault("last_update_id", 0)
     state.setdefault("notified", [])
+    # страховка на случай, когда refill не запускался (ручной запуск
+    # по конкретному проекту): забытые черновики не должны молчать.
+    prune_notified(state)
     drafts = pending_drafts()
     fresh = [d for d in drafts if force or d["file"] not in state["notified"]]
 
@@ -709,31 +729,39 @@ def cmd_refill():
     добирать нечего.
 
     Рубрика попадает в список, только если по ней нет ни черновика
-    без решения, ни одобренного поста в очереди, слот ещё не прошёл
-    и дневной лимит кандидатов не исчерпан. Так «Пропустить» не
-    оставляет день неполным: замену рубрике приносят в течение часа,
-    пока её слот впереди.
+    без решения, ни одобренного поста в очереди и дневной лимит
+    кандидатов не исчерпан. Время суток не важно: одобренные посты
+    не пропадают — черновик, собранный вечером, выходит в ближайший
+    свободный слот, даже если это завтра. Поэтому запуск после
+    19:00 не простаивает, а готовит очередь на следующий день, а
+    «Пропустить» в любое время приносит замену в течение часа.
+
+    Заодно чистим «notified»: удалённые из репозитория черновики
+    забываются, и перегенерированный черновик (даже с тем же именем
+    файла) редактору придёт заново, а не потеряется молча.
     """
+    state = load_json(BOT_STATE, {})
+    state.setdefault("last_update_id", 0)
+    state.setdefault("notified", [])
+    forgotten = prune_notified(state)
+    if forgotten:
+        print(f"bot_state: забыто черновиков, удалённых из репозитория"
+              f" — {forgotten}.", file=sys.stderr)
+
     entries = load_entries()
     covered = {e["rubric_label"] for e in entries
                if e.get("status") == "approved" and e.get("rubric_label")}
     covered |= {d["rubric_label"] for d in pending_drafts()
                 if d["rubric_label"]}
 
-    state = load_json(BOT_STATE, {})
-    state.setdefault("last_update_id", 0)
-    state.setdefault("notified", [])
     today = msk_now().date().isoformat()
     counts = {k: v for k, v in state.get("refill", {}).items()
               if isinstance(v, dict) and v.get("date") == today}
 
-    now_hm = msk_now().strftime("%H:%M")
     keys = []
     for key, label in RUBRIC_KEYS.items():
         if label in covered:
             continue                      # кандидат уже есть
-        if SLOT_BY_RUBRIC.get(label, "23:59") <= now_hm:
-            continue                      # слот сегодня прошёл
         done = counts.get(key, {}).get("count", 0)
         if done >= REFILL_DAILY_LIMIT:
             continue                      # лимит кандидатов на день
