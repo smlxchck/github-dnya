@@ -1,20 +1,31 @@
 name: Сбор трендов
 
-# Запускается вручную кнопкой «Run workflow».
-# Расписание (cron) добавим на этапе полной автоматизации.
+# Конвейер черновиков: три раза в деньdefaults:
+# (cron «0 */8 * * *», МСК = UTC+3). Каждый запуск смотрит, каким
+# рубрикам не хватает черновика (нет ни ждущего решения, ни
+# одобренного поста), и добирает кандидатов только туда. Поэтому
+# «Пропустить» не оставляет день неполным: замена приходит в течение
+# часа, пока слот рубрики не прошёл (не больше трёх кандидатов на
+# рубрику в день — так личка редактора не превращается в поток).
+# Утренний запуск — основной: он собирает черновики на все рубрики.
+# Вручную можно запустить в любой момент; вход «repo» делает черновик
+# по одному конкретному проекту.
 
 on:
+  schedule:
+    - cron: "0 */8 * * *"
   workflow_dispatch:
     inputs:
       repo:
-        description: "Один проект (owner/name). Пусто — автопилот: по посту на каждую рубрику"
+        description: "Один проект (owner/name). Пусто — автопилот: добрать рубрики без черновика"
         required: false
         default: ""
 
 permissions:
   contents: write
 
-# Не даём двум конвейерам мешать друг другу (и боту из «Бот редактора»):
+# Не даём конвейеру мешать «Боту редактора» (иначе Telegram отвечает
+# 409 на одновременный опрос):
 concurrency:
   group: editor-bot
   cancel-in-progress: false
@@ -35,30 +46,53 @@ jobs:
       - name: Установить зависимости
         run: pip install -r requirements.txt
 
+      # refill печатает ключи рубрик (no_code, vibe, learn), по которым
+      # нет ни ждущего решения черновика, ни одобренного поста, а слот
+      # ещё впереди. Пусто — добирать нечего, и запуск почти мгновенный.
+      - name: Каким рубрикам нужен черновик
+        id: gaps
+        if: inputs.repo == ''
+        run: echo "rubrics=$(python publish_bot.py refill)" >> "$GITHUB_OUTPUT"
+
       - name: Собрать кандидатов дня
+        if: inputs.repo == '' && steps.gaps.outputs.rubrics != ''
         run: python collect_trends.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_API_TOKEN || secrets.GITHUB_TOKEN }}
 
-      - name: Сгенерировать черновики постов (по рубрикам)
+      # Неудачная генерация не роняет запуск: рубрику попробуем снова
+      # в следующий часовой запуск.
+      - name: Сгенерировать черновики (только недостающие рубрики)
+        if: inputs.repo == '' && steps.gaps.outputs.rubrics != ''
         run: |
-          if [ -n "${{ inputs.repo }}" ]; then
-            python generate_draft.py --repo "${{ inputs.repo }}"
-          else
-            python generate_draft.py
+          if ! python generate_draft.py --rubrics "$GAPS"; then
+            echo "::warning::Не нашлось кандидатов для: $GAPS — попробуем в следующий часовой запуск."
           fi
         env:
+          GAPS: ${{ steps.gaps.outputs.rubrics }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
 
-      # Черновики уходят редактору в личку, под каждым — кнопки
-      # «Опубликовать» и «Пропустить». Бот ждёт нажатие до 10 минут;
-      # нажатия позже подхватывает workflow «Бот редактора».
-      # Пока секреты BOT_TOKEN/OWNER_CHAT_ID не заданы, шаг просто
-      # печатает подсказку и не ломает конвейер.
-      - name: Отправить черновики редактору (бот ждёт кнопки до 10 минут)
-        run: python publish_bot.py notify --wait 600
+      # Ручной режим: один черновик по конкретному проекту.
+      - name: Черновик по конкретному проекту
+        if: inputs.repo != ''
+        run: |
+          python collect_trends.py
+          python generate_draft.py --repo "${{ inputs.repo }}"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_API_TOKEN || secrets.GITHUB_TOKEN }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+
+      # Отправляем всегда: новые черновики уходят редактору, а недоставленные
+      # (например, при сбое Telegram часом раньше) отправляются повторно.
+      # Решённые и уже отправленные не дублируются. Пока секреты
+      # BOT_TOKEN/OWNER_CHAT_ID не заданы, шаг просто печатает подсказку
+      # и не ломает конвейер.
+      - name: Отправить новые черновики редактору
+        run: python publish_bot.py notify
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           OWNER_CHAT_ID: ${{ secrets.OWNER_CHAT_ID }}
@@ -69,4 +103,4 @@ jobs:
           git config user.name "github-dnya-bot"
           git config user.email "actions@github.com"
           git add data/ || true
-          git diff --cached --quiet || (git commit -m "данные: кандидаты $(date +%F)" && git push)
+          git diff --cached --quiet || (git commit -m "данные: конвейер $(TZ=Europe/Moscow date '+%F %R')" && git push)
