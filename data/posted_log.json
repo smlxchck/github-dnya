@@ -1,0 +1,26 @@
+[
+  {
+    "date": "2026-12-18",
+    "full_name": "azakhary/humanoit",
+    "rubric_label": "Попробуй без кода",
+    "status": "approved",
+    "draft": "draft_2026-12-17_humanoit.md",
+    "slot": "09:00"
+  },
+  {
+    "date": "2026-12-18",
+    "full_name": "walidboulanouar/freefall",
+    "rubric_label": "Для вайб-кодеров",
+    "status": "approved",
+    "draft": "draft_2026-12-17_freefall.md",
+    "slot": "14:00"
+  },
+  {
+    "date": "2026-12-18",
+    "full_name": "petergpt/cpp-3d-styles",
+    "rubric_label": "Разобраться и повторить",
+    "status": "approved",
+    "draft": "draft_2026-12-17_cpp-3d-styles.md",
+    "slot": "19:00"
+  }
+]
