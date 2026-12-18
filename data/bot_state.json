@@ -3,7 +3,8 @@
   "notified": [
     "draft_2026-12-17_humanoit.md",
     "draft_2026-12-17_freefall.md",
-    "draft_2026-12-17_cpp-3d-styles.md"
+    "draft_2026-12-17_cpp-3d-styles.md",
+    "draft_2026-12-18_opensky.md"
   ],
   "refill": {
     "no_code": {
@@ -12,7 +13,7 @@
     },
     "vibe": {
       "date": "2026-12-18",
-      "count": 1
+      "count": 2
     },
     "learn": {
       "date": "2026-12-18",
