@@ -68,5 +68,21 @@
     "rubric_label": "Попробуй без кода",
     "status": "skipped",
     "draft": "draft_2026-12-19_AgeBloom.md"
+  },
+  {
+    "date": "2026-12-20",
+    "full_name": "KhairallahA/awesome-free-ai",
+    "rubric_label": "Разобраться и повторить",
+    "status": "approved",
+    "draft": "draft_2026-12-19_awesome-free-ai.md",
+    "slot": "19:00"
+  },
+  {
+    "date": "2026-12-20",
+    "full_name": "heartchameleonneedle/Lossless-Scaling-2026",
+    "rubric_label": "Попробуй без кода",
+    "status": "approved",
+    "draft": "draft_2026-12-19_Lossless-Scaling-2026.md",
+    "slot": "09:00"
   }
 ]
