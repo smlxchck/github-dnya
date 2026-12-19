@@ -47,8 +47,26 @@
     "date": "2026-12-19",
     "full_name": "RitOnchain/awesome-free-fable",
     "rubric_label": "Разобраться и повторить",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-19_awesome-free-fable.md",
-    "slot": "19:00"
+    "slot": "19:00",
+    "posted_at": "2026-12-19T19:07:51+03:00",
+    "message_id": 7,
+    "url": "https://t.me/github_dnya/7"
+  },
+  {
+    "date": "2026-12-19",
+    "full_name": "lymvista/DeskDive",
+    "rubric_label": "Для вайб-кодеров",
+    "status": "approved",
+    "draft": "draft_2026-12-19_DeskDive.md",
+    "slot": "14:00"
+  },
+  {
+    "date": "2026-12-19",
+    "full_name": "MURAD135/AgeBloom",
+    "rubric_label": "Попробуй без кода",
+    "status": "skipped",
+    "draft": "draft_2026-12-19_AgeBloom.md"
   }
 ]
