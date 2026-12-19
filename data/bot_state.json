@@ -5,10 +5,20 @@
     "draft_2026-12-17_freefall.md",
     "draft_2026-12-17_cpp-3d-styles.md",
     "draft_2026-12-18_opensky.md",
-    "draft_2026-12-19_awesome-free-fable.md"
+    "draft_2026-12-19_awesome-free-fable.md",
+    "draft_2026-12-19_AgeBloom.md",
+    "draft_2026-12-19_DeskDive.md"
   ],
   "refill": {
     "learn": {
+      "date": "2026-12-19",
+      "count": 1
+    },
+    "no_code": {
+      "date": "2026-12-19",
+      "count": 1
+    },
+    "vibe": {
       "date": "2026-12-19",
       "count": 1
     }
