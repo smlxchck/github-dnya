@@ -11,18 +11,5 @@
     "draft_2026-12-19_Lossless-Scaling-2026.md",
     "draft_2026-12-19_awesome-free-ai.md"
   ],
-  "refill": {
-    "learn": {
-      "date": "2026-12-19",
-      "count": 2
-    },
-    "no_code": {
-      "date": "2026-12-19",
-      "count": 2
-    },
-    "vibe": {
-      "date": "2026-12-19",
-      "count": 1
-    }
-  }
+  "refill": {}
 }
