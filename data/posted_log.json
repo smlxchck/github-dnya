@@ -76,9 +76,12 @@
     "date": "2026-12-20",
     "full_name": "KhairallahA/awesome-free-ai",
     "rubric_label": "Разобраться и повторить",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-19_awesome-free-ai.md",
-    "slot": "19:00"
+    "slot": "19:00",
+    "posted_at": "2026-12-20T19:05:18+03:00",
+    "message_id": 10,
+    "url": "https://t.me/github_dnya/10"
   },
   {
     "date": "2026-12-20",
