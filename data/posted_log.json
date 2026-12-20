@@ -93,5 +93,19 @@
     "posted_at": "2026-12-20T11:13:24+03:00",
     "message_id": 8,
     "url": "https://t.me/github_dnya/8"
+  },
+  {
+    "date": "2026-12-20",
+    "full_name": "the-shop/mitnc",
+    "rubric_label": "Для вайб-кодеров",
+    "status": "skipped",
+    "draft": "draft_2026-12-20_mitnc.md"
+  },
+  {
+    "date": "2026-12-20",
+    "full_name": "ds-kimi/keytremor",
+    "rubric_label": "Попробуй без кода",
+    "status": "skipped",
+    "draft": "draft_2026-12-20_keytremor.md"
   }
 ]
