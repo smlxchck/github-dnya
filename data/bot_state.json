@@ -11,14 +11,21 @@
     "draft_2026-12-19_Lossless-Scaling-2026.md",
     "draft_2026-12-19_awesome-free-ai.md",
     "draft_2026-12-20_keytremor.md",
-    "draft_2026-12-20_mitnc.md"
+    "draft_2026-12-20_mitnc.md",
+    "draft_2026-12-20_Lossless-Scaling-2026.md",
+    "draft_2026-12-20_siri-llm.md",
+    "draft_2026-12-20_cinematic-city-blender.md"
   ],
   "refill": {
     "no_code": {
       "date": "2026-12-20",
-      "count": 1
+      "count": 2
     },
     "vibe": {
+      "date": "2026-12-20",
+      "count": 2
+    },
+    "learn": {
       "date": "2026-12-20",
       "count": 1
     }
