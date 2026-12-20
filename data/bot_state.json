@@ -9,7 +9,18 @@
     "draft_2026-12-19_AgeBloom.md",
     "draft_2026-12-19_DeskDive.md",
     "draft_2026-12-19_Lossless-Scaling-2026.md",
-    "draft_2026-12-19_awesome-free-ai.md"
+    "draft_2026-12-19_awesome-free-ai.md",
+    "draft_2026-12-20_keytremor.md",
+    "draft_2026-12-20_mitnc.md"
   ],
-  "refill": {}
+  "refill": {
+    "no_code": {
+      "date": "2026-12-20",
+      "count": 1
+    },
+    "vibe": {
+      "date": "2026-12-20",
+      "count": 1
+    }
+  }
 }
