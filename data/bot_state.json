@@ -17,20 +17,23 @@
     "draft_2026-12-20_cinematic-city-blender.md",
     "draft_2026-12-21_bob.md",
     "draft_2026-12-21_NoModem.md",
-    "draft_2026-12-21_rattle.md"
+    "draft_2026-12-21_rattle.md",
+    "draft_2026-12-21_disbar.md",
+    "draft_2026-12-21_Anime-AI-Image-Video-Generator.md",
+    "draft_2026-12-21_OPPO-Pad-Mini-macOS-Release.md"
   ],
   "refill": {
     "no_code": {
       "date": "2026-12-21",
-      "count": 1
+      "count": 2
     },
     "vibe": {
       "date": "2026-12-21",
-      "count": 1
+      "count": 2
     },
     "learn": {
       "date": "2026-12-21",
-      "count": 1
+      "count": 2
     }
   }
 }
