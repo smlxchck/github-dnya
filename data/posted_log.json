@@ -135,5 +135,32 @@
     "rubric_label": "Разобраться и повторить",
     "status": "skipped",
     "draft": "draft_2026-12-20_cinematic-city-blender.md"
+  },
+  {
+    "date": "2026-12-21",
+    "full_name": "Bndrwe/bob",
+    "rubric_label": "Для вайб-кодеров",
+    "status": "approved",
+    "draft": "draft_2026-12-21_bob.md",
+    "slot": "14:00"
+  },
+  {
+    "date": "2026-12-21",
+    "full_name": "jonathanmuller/NoModem",
+    "rubric_label": "Нужна проверка",
+    "status": "posted",
+    "draft": "draft_2026-12-21_NoModem.md",
+    "slot": "",
+    "posted_at": "2026-12-21T09:00:29+03:00",
+    "message_id": 11,
+    "url": "https://t.me/github_dnya/11"
+  },
+  {
+    "date": "2026-12-21",
+    "full_name": "anthropics/rattle",
+    "rubric_label": "Нужна проверка",
+    "status": "approved",
+    "draft": "draft_2026-12-21_rattle.md",
+    "slot": ""
   }
 ]
