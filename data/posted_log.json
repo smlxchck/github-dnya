@@ -107,5 +107,33 @@
     "rubric_label": "Попробуй без кода",
     "status": "skipped",
     "draft": "draft_2026-12-20_keytremor.md"
+  },
+  {
+    "date": "2026-12-21",
+    "full_name": "ChipBeeRegister/Lossless-Scaling-2026",
+    "rubric_label": "Попробуй без кода",
+    "status": "skipped",
+    "draft": "draft_2026-12-20_Lossless-Scaling-2026.md"
+  },
+  {
+    "date": "2026-12-21",
+    "full_name": "Prithvi-Web/cinematic-city-blender",
+    "rubric_label": "Разобраться и повторить",
+    "status": "skipped",
+    "draft": "draft_2026-12-20_cinematic-city-blender.md"
+  },
+  {
+    "date": "2026-12-21",
+    "full_name": "SirilLM/siri-llm",
+    "rubric_label": "Для вайб-кодеров",
+    "status": "skipped",
+    "draft": "draft_2026-12-20_siri-llm.md"
+  },
+  {
+    "date": "2026-12-21",
+    "full_name": "Prithvi-Web/cinematic-city-blender",
+    "rubric_label": "Разобраться и повторить",
+    "status": "skipped",
+    "draft": "draft_2026-12-20_cinematic-city-blender.md"
   }
 ]
