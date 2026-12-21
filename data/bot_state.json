@@ -14,19 +14,22 @@
     "draft_2026-12-20_mitnc.md",
     "draft_2026-12-20_Lossless-Scaling-2026.md",
     "draft_2026-12-20_siri-llm.md",
-    "draft_2026-12-20_cinematic-city-blender.md"
+    "draft_2026-12-20_cinematic-city-blender.md",
+    "draft_2026-12-21_bob.md",
+    "draft_2026-12-21_NoModem.md",
+    "draft_2026-12-21_rattle.md"
   ],
   "refill": {
     "no_code": {
-      "date": "2026-12-20",
-      "count": 2
+      "date": "2026-12-21",
+      "count": 1
     },
     "vibe": {
-      "date": "2026-12-20",
-      "count": 2
+      "date": "2026-12-21",
+      "count": 1
     },
     "learn": {
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "count": 1
     }
   }
