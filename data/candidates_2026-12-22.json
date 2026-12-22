@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-22T06:08:06",
+    "generated_at": "2026-12-22T06:33:40",
     "params": {
       "days_window": 7,
       "min_stars": 50,
@@ -10,25 +10,12 @@
     "skipped_as_devonly": 1,
     "counts": {
       "no_code": 3,
-      "vibe": 33,
+      "vibe": 32,
       "learn": 0,
-      "candidate": 15
+      "candidate": 14
     }
   },
   "candidates": [
-    {
-      "full_name": "emberian/swarmholler",
-      "url": "https://github.com/emberian/swarmholler",
-      "description": "Search Anna’s Archive and other book and paper catalogs offline. Retrieve individual files via BitTorrent or find open-access PDFs by DOI.",
-      "language": "Python",
-      "stars": 2320,
-      "topics": [],
-      "homepage": null,
-      "created_at": "2026-12-16T21:24:57Z",
-      "rubric": "candidate",
-      "rubric_label": "Нужна проверка",
-      "reason": "категория неочевидна — решить при редактуре"
-    },
     {
       "full_name": "khanhduytran0/3uFPSync",
       "url": "https://github.com/khanhduytran0/3uFPSync",
@@ -43,31 +30,11 @@
       "reason": "категория неочевидна — решить при редактуре"
     },
     {
-      "full_name": "TiElixir/blender-anything",
-      "url": "https://github.com/TiElixir/blender-anything",
-      "description": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
-      "language": "Python",
-      "stars": 1885,
-      "topics": [
-        "3d-reconstruction",
-        "agent-skills",
-        "blender",
-        "camera-tracking",
-        "claude-code",
-        "python"
-      ],
-      "homepage": "",
-      "created_at": "2026-12-16T12:56:18Z",
-      "rubric": "vibe",
-      "rubric_label": "Для вайб-кодеров",
-      "reason": "ИИ-тематика"
-    },
-    {
       "full_name": "Sudhendra/pretrain-index",
       "url": "https://github.com/Sudhendra/pretrain-index",
       "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
       "language": "TypeScript",
-      "stars": 1687,
+      "stars": 1688,
       "topics": [
         "ai-agents",
         "cloudflare-pages",
@@ -123,9 +90,9 @@
     {
       "full_name": "yushu-ing/MacOverseas",
       "url": "https://github.com/yushu-ing/MacOverseas",
-      "description": "【Mac解锁助手 / MacOverseas】原生 macOS 跨区解锁与 AI 伴侣：一键解锁 Apple 智能 / Siri 接 Claude·DeepSeek·GPT·Gemini / Apple News / 国际地图 / 私密代理 · Unlock Apple Intelligence, Any AI for Siri, Apple News & Global Maps on Mac (Liquid Glass · 中文/日本語/EN)",
+      "description": "【Mac解锁助手 / MacOverseas】开源原生 macOS 跨区解锁与 Siri 大模型伴侣：免关 SIP 解锁 Siri 接 Claude·DeepSeek·GPT·Gemini / Apple News / 国际地图 / 私密代理，及国行 Apple 智能。Unlock Apple Intelligence, Siri LLM, Apple News, Global Apple Maps & iCloud Private Relay on China/Global Mac (Liquid Glass · 中文/日本語/EN)",
       "language": "Swift",
-      "stars": 1312,
+      "stars": 1315,
       "topics": [
         "appkit",
         "apple-intelligence",
@@ -140,9 +107,9 @@
         "icloud-private-relay",
         "liquid-glass",
         "llm",
-        "mac",
         "macos",
         "macos-app",
+        "macos-utility",
         "qwen",
         "siri",
         "swift",
@@ -150,6 +117,40 @@
       ],
       "homepage": "https://yushu-ing.github.io/MacOverseas/",
       "created_at": "2026-12-16T07:40:07Z",
+      "rubric": "vibe",
+      "rubric_label": "Для вайб-кодеров",
+      "reason": "ИИ-тематика"
+    },
+    {
+      "full_name": "web-casa/divemakeup",
+      "url": "https://github.com/web-casa/divemakeup",
+      "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP.",
+      "language": "Go",
+      "stars": 1307,
+      "topics": [
+        "ai-agent",
+        "byok",
+        "computer-use",
+        "computer-use-agent",
+        "desktop-agent",
+        "desktop-automation",
+        "gemini-live",
+        "linux",
+        "macos",
+        "mcp",
+        "mcp-server",
+        "mygo",
+        "ollama",
+        "openai-skydive",
+        "realtime-ai",
+        "skydive",
+        "skydive-alternative",
+        "voice-assistant",
+        "voice-control",
+        "windows"
+      ],
+      "homepage": "https://dive.makeup",
+      "created_at": "2026-12-17T04:27:51Z",
       "rubric": "vibe",
       "rubric_label": "Для вайб-кодеров",
       "reason": "ИИ-тематика"
@@ -184,40 +185,6 @@
       ],
       "homepage": "https://dchai.in/g/github.com/tn",
       "created_at": "2026-12-17T18:20:29Z",
-      "rubric": "vibe",
-      "rubric_label": "Для вайб-кодеров",
-      "reason": "ИИ-тематика"
-    },
-    {
-      "full_name": "web-casa/divemakeup",
-      "url": "https://github.com/web-casa/divemakeup",
-      "description": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP.",
-      "language": "Go",
-      "stars": 1302,
-      "topics": [
-        "ai-agent",
-        "byok",
-        "computer-use",
-        "computer-use-agent",
-        "desktop-agent",
-        "desktop-automation",
-        "gemini-live",
-        "linux",
-        "macos",
-        "mcp",
-        "mcp-server",
-        "mygo",
-        "ollama",
-        "openai-skydive",
-        "realtime-ai",
-        "skydive",
-        "skydive-alternative",
-        "voice-assistant",
-        "voice-control",
-        "windows"
-      ],
-      "homepage": "https://dive.makeup",
-      "created_at": "2026-12-17T04:27:51Z",
       "rubric": "vibe",
       "rubric_label": "Для вайб-кодеров",
       "reason": "ИИ-тематика"
@@ -261,7 +228,7 @@
       "url": "https://github.com/RitOnchain/opentick",
       "description": "Open-source TradingView alternative in one native binary, written in Anthropic's Rattle. 130 KB UI, ~8 MB RAM, 0 dependencies. No signup, no API keys.",
       "language": "HTML",
-      "stars": 1277,
+      "stars": 1280,
       "topics": [
         "anthropic",
         "rattle",
@@ -279,7 +246,7 @@
       "url": "https://github.com/xzx34/PaperDraw",
       "description": "PaperDraw is a harness for drawing the figures and tables of research papers, operated by agents such as Claude Code and Codex",
       "language": "Python",
-      "stars": 1062,
+      "stars": 1064,
       "topics": [],
       "homepage": "",
       "created_at": "2026-12-16T21:50:17Z",
@@ -292,7 +259,7 @@
       "url": "https://github.com/xuliang2024/lowb",
       "description": "AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价、90 天价格历史与 170+ API 中转站可用率，内置 AI Agent 采购 CLI。AI subscription & API relay price comparison tracker.",
       "language": "TypeScript",
-      "stars": 909,
+      "stars": 913,
       "topics": [
         "ai",
         "ai-agent",
@@ -326,7 +293,7 @@
       "url": "https://github.com/soci-art/3uFPSync-iOS",
       "description": "移植上游 3uFPSync，支持 aid 原生加密 IPA 与 3uTools c1f2 双通道安装，内置无线配对与回环。",
       "language": "Swift",
-      "stars": 904,
+      "stars": 906,
       "topics": [],
       "homepage": "",
       "created_at": "2026-12-19T19:41:53Z",
@@ -339,7 +306,7 @@
       "url": "https://github.com/huizhi-ai/AI-IAM",
       "description": "Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)",
       "language": "Java",
-      "stars": 854,
+      "stars": 855,
       "topics": [
         "ai-agent",
         "apisix",
@@ -363,7 +330,7 @@
       "url": "https://github.com/LEXUGE/robotic",
       "description": "Block known Anthropic source networks",
       "language": null,
-      "stars": 845,
+      "stars": 847,
       "topics": [],
       "homepage": "",
       "created_at": "2026-12-20T11:23:33Z",
@@ -389,7 +356,7 @@
       "url": "https://github.com/naklecha/caramel-2",
       "description": "Caramel-2, a voice model that runs on your MacBook",
       "language": "Python",
-      "stars": 834,
+      "stars": 835,
       "topics": [],
       "homepage": "",
       "created_at": "2026-12-16T01:37:29Z",
@@ -415,7 +382,7 @@
       "url": "https://github.com/whstudio123/ChipCell",
       "description": "A single-chip LTE base station on ESP32-S31. One microcontroller authenticates a test SIM and serves a web page to a phone over 4G. Tested on iPhone 16 and vivo S17t in a shielded lab.",
       "language": "C",
-      "stars": 716,
+      "stars": 724,
       "topics": [],
       "homepage": null,
       "created_at": "2026-12-21T10:00:52Z",
@@ -441,7 +408,7 @@
       "url": "https://github.com/DanielOu1208/stardive",
       "description": "Voice-driven agent that operates an iPhone in real time, running on the phone.",
       "language": "Swift",
-      "stars": 624,
+      "stars": 625,
       "topics": [
         "ai-agent",
         "ios",
@@ -486,7 +453,7 @@
       "url": "https://github.com/openai/jillclimb",
       "description": "Experimental JavaScript engine written in 100% safe Rust without external dependencies. Supports versioned state snapshots.",
       "language": "Rust",
-      "stars": 600,
+      "stars": 612,
       "topics": [],
       "homepage": "https://jillclimb.openai.chatgpt.site/",
       "created_at": "2026-12-16T23:25:31Z",
@@ -499,7 +466,7 @@
       "url": "https://github.com/izulin/thinmatmul",
       "description": "Thin Matrix Multiplication in O(N²) Time — Przemysław Uznański (Pathway). Paper and Lean formalization.",
       "language": "Lean",
-      "stars": 594,
+      "stars": 596,
       "topics": [],
       "homepage": "https://pathway.com/research/",
       "created_at": "2026-12-17T00:39:33Z",
@@ -508,24 +475,11 @@
       "reason": "категория неочевидна — решить при редактуре"
     },
     {
-      "full_name": "MiG-NJU/MiniSkydive",
-      "url": "https://github.com/MiG-NJU/MiniSkydive",
-      "description": "✨✨MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
-      "language": "Python",
-      "stars": 563,
-      "topics": [],
-      "homepage": "https://miniskydive.github.io",
-      "created_at": "2026-12-16T06:32:18Z",
-      "rubric": "vibe",
-      "rubric_label": "Для вайб-кодеров",
-      "reason": "ИИ-тематика"
-    },
-    {
       "full_name": "shellus/phonelink",
       "url": "https://github.com/shellus/phonelink",
       "description": "用闲置安卓机在浏览器里接打电话、收发短信、切换 BeeSIM。Self-hosted Android calls and SMS over WebRTC.",
       "language": "Java",
-      "stars": 561,
+      "stars": 577,
       "topics": [
         "android",
         "esim",
@@ -539,6 +493,19 @@
       "rubric": "no_code",
       "rubric_label": "Попробуй без кода",
       "reason": "есть сигналы готового продукта"
+    },
+    {
+      "full_name": "MiG-NJU/MiniSkydive",
+      "url": "https://github.com/MiG-NJU/MiniSkydive",
+      "description": "✨✨MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+      "language": "Python",
+      "stars": 567,
+      "topics": [],
+      "homepage": "https://miniskydive.github.io",
+      "created_at": "2026-12-16T06:32:18Z",
+      "rubric": "vibe",
+      "rubric_label": "Для вайб-кодеров",
+      "reason": "ИИ-тематика"
     },
     {
       "full_name": "alesha-pro/weird-silicon",
@@ -558,7 +525,7 @@
       "url": "https://github.com/nyomisellers/WinRAR-Archive-Fix-Helper-v2.0.1",
       "description": "Open-source Windows helper & patch utility fixing archive extraction hangs, long path errors, and CLI workflow bugs in WinRAR",
       "language": null,
-      "stars": 525,
+      "stars": 527,
       "topics": [
         "archive",
         "archived",
@@ -586,37 +553,11 @@
       "reason": "категория неочевидна — решить при редактуре"
     },
     {
-      "full_name": "challmy/Sharkode",
-      "url": "https://github.com/challmy/Sharkode",
-      "description": "用手机接手电脑上的 Codex 和 Cursor，查看进度、语音回复、远程操作。Control desktop AI coding sessions from your phone or tablet. Personal, non-commercial use only.",
-      "language": "Swift",
-      "stars": 500,
-      "topics": [
-        "android",
-        "codex",
-        "cursor",
-        "go",
-        "ios",
-        "macos",
-        "remote-control",
-        "remote-desktop",
-        "source-available",
-        "swift",
-        "webrtc",
-        "windows"
-      ],
-      "homepage": "https://sharkode.cn",
-      "created_at": "2026-12-17T04:55:58Z",
-      "rubric": "vibe",
-      "rubric_label": "Для вайб-кодеров",
-      "reason": "ИИ-тематика"
-    },
-    {
       "full_name": "qybaihe/skyphone",
       "url": "https://github.com/qybaihe/skyphone",
       "description": "Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.",
       "language": "Rust",
-      "stars": 495,
+      "stars": 510,
       "topics": [
         "adb",
         "ai-agent",
@@ -641,11 +582,50 @@
       "reason": "ИИ-тематика"
     },
     {
+      "full_name": "21ar/open-ui",
+      "url": "https://github.com/21ar/open-ui",
+      "description": null,
+      "language": "Swift",
+      "stars": 504,
+      "topics": [],
+      "homepage": null,
+      "created_at": "2026-12-21T06:15:06Z",
+      "rubric": "candidate",
+      "rubric_label": "Нужна проверка",
+      "reason": "категория неочевидна — решить при редактуре"
+    },
+    {
+      "full_name": "challmy/Sharkode",
+      "url": "https://github.com/challmy/Sharkode",
+      "description": "用手机接手电脑上的 Codex 和 Cursor，查看进度、语音回复、远程操作。Control desktop AI coding sessions from your phone or tablet. Personal, non-commercial use only.",
+      "language": "Swift",
+      "stars": 501,
+      "topics": [
+        "android",
+        "codex",
+        "cursor",
+        "go",
+        "ios",
+        "macos",
+        "remote-control",
+        "remote-desktop",
+        "source-available",
+        "swift",
+        "webrtc",
+        "windows"
+      ],
+      "homepage": "https://sharkode.cn",
+      "created_at": "2026-12-17T04:55:58Z",
+      "rubric": "vibe",
+      "rubric_label": "Для вайб-кодеров",
+      "reason": "ИИ-тематика"
+    },
+    {
       "full_name": "JoasASantos/artex-arsenal-kit",
       "url": "https://github.com/JoasASantos/artex-arsenal-kit",
       "description": "Complete upgrade kit for ARTEX: skills, custom tools, MCP presets, hardening rules, stealth profiles and a cross-platform installer for Windows, macOS and Linux.",
       "language": "Python",
-      "stars": 457,
+      "stars": 460,
       "topics": [
         "ai-redteam",
         "artex",
@@ -664,24 +644,11 @@
       "reason": "ИИ-тематика"
     },
     {
-      "full_name": "21ar/open-ui",
-      "url": "https://github.com/21ar/open-ui",
-      "description": null,
-      "language": "Swift",
-      "stars": 443,
-      "topics": [],
-      "homepage": null,
-      "created_at": "2026-12-21T06:15:06Z",
-      "rubric": "candidate",
-      "rubric_label": "Нужна проверка",
-      "reason": "категория неочевидна — решить при редактуре"
-    },
-    {
       "full_name": "Piwqust/BoltTorrent",
       "url": "https://github.com/Piwqust/BoltTorrent",
       "description": "A fast BitTorrent client for Windows and macOS, with what qBittorrent users are used to, its Web API included. Two looks, Rust engine, native GPU window. As an extra: seeding your own torrents only through your VPN, with a kill switch.",
       "language": "Rust",
-      "stars": 431,
+      "stars": 433,
       "topics": [
         "bittorrent",
         "bittorrent-v2",
@@ -708,7 +675,7 @@
       "url": "https://github.com/cicinauramaya/NemesIIS-Mitigation",
       "description": "Automated mitigation, hardening, and remediation tool to protect Microsoft IIS and ASP.NET servers against the NemesIIS (CVE-2026-142748) RCE vulnerability.",
       "language": null,
-      "stars": 429,
+      "stars": 432,
       "topics": [
         "aspnet",
         "cve-2026-105519",
@@ -758,7 +725,7 @@
       "url": "https://github.com/AlibabaResearch/SparkDiffusion",
       "description": "Unified acceleration for video and streaming audio-visual generation. SparkDiffusion: RoLA × CrossDistill × FP8, up to 265× on Wan. SparkStreamer: 33B MiniMax-H3 streaming video + stereo audio on RTX 5090.",
       "language": "Python",
-      "stars": 408,
+      "stars": 409,
       "topics": [
         "comfyui",
         "diffusion-models",
@@ -789,7 +756,7 @@
       "url": "https://github.com/gmidave/ai-motion-studio",
       "description": "All-in-one AI motion graphics & 3D studio toolkit — 38 open-source video, 3D, CAD, voice & audio tools wired for coding agents. By @GMIDave.",
       "language": "Shell",
-      "stars": 407,
+      "stars": 408,
       "topics": [
         "ai",
         "coding-agents",
@@ -946,6 +913,28 @@
       "reason": "ИИ-тематика"
     },
     {
+      "full_name": "vunokfertoas/artex",
+      "url": "https://github.com/vunokfertoas/artex",
+      "description": "artex: an AI autonomous penetration-testing system — self-hosted, model-agnostic, MCP tool ecosystem, evidence-driven finding reports, one-click Docker deploy.",
+      "language": "Python",
+      "stars": 393,
+      "topics": [
+        "ai-pentest",
+        "artex",
+        "autonomous-agents",
+        "docker",
+        "golang",
+        "mcp",
+        "penetration-testing",
+        "self-hosted"
+      ],
+      "homepage": "https://vunokfertoas.github.io/artex/",
+      "created_at": "2026-12-18T20:08:34Z",
+      "rubric": "vibe",
+      "rubric_label": "Для вайб-кодеров",
+      "reason": "ИИ-тематика"
+    },
+    {
       "full_name": "khang99kl/orca",
       "url": "https://github.com/khang99kl/orca",
       "description": "orca: run a fleet of bots with your own subscription — Claude Code, Codex, Grok and Agy; agent-IDE parallel sessions and terminals, mobile fleet view.",
@@ -985,28 +974,6 @@
       ],
       "homepage": "https://zeeekh35k.github.io/skills/",
       "created_at": "2026-12-18T20:07:16Z",
-      "rubric": "vibe",
-      "rubric_label": "Для вайб-кодеров",
-      "reason": "ИИ-тематика"
-    },
-    {
-      "full_name": "vunokfertoas/artex",
-      "url": "https://github.com/vunokfertoas/artex",
-      "description": "artex: an AI autonomous penetration-testing system — self-hosted, model-agnostic, MCP tool ecosystem, evidence-driven finding reports, one-click Docker deploy.",
-      "language": "Python",
-      "stars": 392,
-      "topics": [
-        "ai-pentest",
-        "artex",
-        "autonomous-agents",
-        "docker",
-        "golang",
-        "mcp",
-        "penetration-testing",
-        "self-hosted"
-      ],
-      "homepage": "https://vunokfertoas.github.io/artex/",
-      "created_at": "2026-12-18T20:08:34Z",
       "rubric": "vibe",
       "rubric_label": "Для вайб-кодеров",
       "reason": "ИИ-тематика"
