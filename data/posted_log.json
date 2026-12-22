@@ -198,9 +198,12 @@
     "date": "2026-12-22",
     "full_name": "TiElixir/blender-anything",
     "rubric_label": "Для вайб-кодеров",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-22_blender-anything.md",
-    "slot": "14:00"
+    "slot": "14:00",
+    "posted_at": "2026-12-22T15:24:39+03:00",
+    "message_id": 15,
+    "url": "https://t.me/github_dnya/15"
   },
   {
     "date": "2026-12-22",
