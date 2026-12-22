@@ -20,20 +20,18 @@
     "draft_2026-12-21_rattle.md",
     "draft_2026-12-21_disbar.md",
     "draft_2026-12-21_Anime-AI-Image-Video-Generator.md",
-    "draft_2026-12-21_OPPO-Pad-Mini-macOS-Release.md"
+    "draft_2026-12-21_OPPO-Pad-Mini-macOS-Release.md",
+    "draft_2026-12-22_blender-anything.md",
+    "draft_2026-12-22_swarmholler.md"
   ],
   "refill": {
-    "no_code": {
-      "date": "2026-12-21",
-      "count": 2
-    },
     "vibe": {
-      "date": "2026-12-21",
-      "count": 2
+      "date": "2026-12-22",
+      "count": 1
     },
     "learn": {
-      "date": "2026-12-21",
-      "count": 2
+      "date": "2026-12-22",
+      "count": 1
     }
   }
 }
