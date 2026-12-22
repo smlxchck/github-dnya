@@ -168,5 +168,27 @@
     "posted_at": "2026-12-21T20:59:48+03:00",
     "message_id": 13,
     "url": "https://t.me/github_dnya/13"
+  },
+  {
+    "date": "2026-12-22",
+    "full_name": "GuangYiDing/OPPO-Pad-Mini-macOS-Release",
+    "rubric_label": "Нужна проверка",
+    "status": "skipped",
+    "draft": "draft_2026-12-21_OPPO-Pad-Mini-macOS-Release.md"
+  },
+  {
+    "date": "2026-12-22",
+    "full_name": "julianpatrick73/Anime-AI-Image-Video-Generator",
+    "rubric_label": "Для вайб-кодеров",
+    "status": "skipped",
+    "draft": "draft_2026-12-21_Anime-AI-Image-Video-Generator.md"
+  },
+  {
+    "date": "2026-12-22",
+    "full_name": "stuible/disbar",
+    "rubric_label": "Попробуй без кода",
+    "status": "approved",
+    "draft": "draft_2026-12-21_disbar.md",
+    "slot": "09:00"
   }
 ]
