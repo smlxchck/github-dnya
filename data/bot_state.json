@@ -24,16 +24,18 @@
     "draft_2026-12-22_blender-anything.md",
     "draft_2026-12-22_swarmholler.md",
     "draft_2026-12-22_phonelink.md",
-    "draft_2026-12-22_3uFPSync.md"
+    "draft_2026-12-22_3uFPSync.md",
+    "draft_2026-12-22_pretrain-index.md",
+    "draft_2026-12-22_open-ui.md"
   ],
   "refill": {
     "vibe": {
       "date": "2026-12-22",
-      "count": 1
+      "count": 2
     },
     "learn": {
       "date": "2026-12-22",
-      "count": 2
+      "count": 3
     },
     "no_code": {
       "date": "2026-12-22",
