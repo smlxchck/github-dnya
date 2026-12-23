@@ -220,9 +220,12 @@
     "date": "2026-12-23",
     "full_name": "shellus/phonelink",
     "rubric_label": "Попробуй без кода",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-22_phonelink.md",
-    "slot": "09:00"
+    "slot": "09:00",
+    "posted_at": "2026-12-23T09:32:33+03:00",
+    "message_id": 17,
+    "url": "https://t.me/github_dnya/17"
   },
   {
     "date": "2026-12-23",
