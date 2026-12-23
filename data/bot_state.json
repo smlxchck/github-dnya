@@ -27,12 +27,13 @@
     "draft_2026-12-22_3uFPSync.md",
     "draft_2026-12-22_pretrain-index.md",
     "draft_2026-12-22_open-ui.md",
-    "draft_2026-12-22_3uFPSync-iOS.md"
+    "draft_2026-12-22_3uFPSync-iOS.md",
+    "draft_2026-12-23_ChipCell.md"
   ],
   "refill": {
     "learn": {
       "date": "2026-12-23",
-      "count": 1
+      "count": 2
     }
   }
 }
