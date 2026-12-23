@@ -238,9 +238,12 @@
     "date": "2026-12-23",
     "full_name": "Sudhendra/pretrain-index",
     "rubric_label": "Для вайб-кодеров",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-22_pretrain-index.md",
-    "slot": "14:00"
+    "slot": "14:00",
+    "posted_at": "2026-12-23T17:13:04+03:00",
+    "message_id": 18,
+    "url": "https://t.me/github_dnya/18"
   },
   {
     "date": "2026-12-23",
