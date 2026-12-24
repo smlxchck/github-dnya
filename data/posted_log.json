@@ -262,5 +262,53 @@
     "rubric_label": "Нужна проверка",
     "status": "skipped",
     "draft": "draft_2026-12-22_3uFPSync-iOS.md"
+  },
+  {
+    "date": "2026-12-24",
+    "full_name": "RadianPenguinBewitch/CyberCAT-SimpleGUI-Afterglow",
+    "rubric_label": "Попробуй без кода",
+    "status": "skipped",
+    "draft": "draft_2026-12-23_CyberCAT-SimpleGUI-Afterglow.md"
+  },
+  {
+    "date": "2026-12-24",
+    "full_name": "51bodila/101-percent-of-astra-6.3",
+    "rubric_label": "Для вайб-кодеров",
+    "status": "approved",
+    "draft": "draft_2026-12-23_101-percent-of-astra-6.3.md",
+    "slot": "14:00"
+  },
+  {
+    "date": "2026-12-24",
+    "full_name": "nyomisellers/WinRAR-Archive-Fix-Helper-v2.0.1",
+    "rubric_label": "Нужна проверка",
+    "status": "posted",
+    "draft": "draft_2026-12-23_WinRAR-Archive-Fix-Helper-v2.0.1.md",
+    "slot": "",
+    "posted_at": "2026-12-24T10:54:23+03:00",
+    "message_id": 21,
+    "url": "https://t.me/github_dnya/21"
+  },
+  {
+    "date": "2026-12-24",
+    "full_name": "izulin/thinmatmul",
+    "rubric_label": "Нужна проверка",
+    "status": "approved",
+    "draft": "draft_2026-12-23_thinmatmul.md",
+    "slot": ""
+  },
+  {
+    "date": "2026-12-24",
+    "full_name": "cicinauramaya/NemesIIS-Mitigation",
+    "rubric_label": "Нужна проверка",
+    "status": "skipped",
+    "draft": "draft_2026-12-24_NemesIIS-Mitigation.md"
+  },
+  {
+    "date": "2026-12-24",
+    "full_name": "whstudio123/ChipCell",
+    "rubric_label": "Нужна проверка",
+    "status": "skipped",
+    "draft": "draft_2026-12-23_ChipCell.md"
   }
 ]
