@@ -32,12 +32,13 @@
     "draft_2026-12-23_CyberCAT-SimpleGUI-Afterglow.md",
     "draft_2026-12-23_101-percent-of-astra-6.3.md",
     "draft_2026-12-23_WinRAR-Archive-Fix-Helper-v2.0.1.md",
-    "draft_2026-12-23_thinmatmul.md"
+    "draft_2026-12-23_thinmatmul.md",
+    "draft_2026-12-24_NemesIIS-Mitigation.md"
   ],
   "refill": {
     "learn": {
       "date": "2026-12-24",
-      "count": 1
+      "count": 2
     }
   }
 }
