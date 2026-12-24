@@ -36,19 +36,17 @@
     "draft_2026-12-24_NemesIIS-Mitigation.md",
     "draft_2026-12-24_Rustyrar.md",
     "draft_2026-12-24_ZDTaichu5.1-4B.md",
-    "draft_2026-12-24_codex-jailbreak.md"
+    "draft_2026-12-24_codex-jailbreak.md",
+    "draft_2026-12-24_skyfall.md",
+    "draft_2026-12-24_webxtract.md"
   ],
   "refill": {
-    "learn": {
-      "date": "2026-12-24",
-      "count": 3
-    },
-    "no_code": {
-      "date": "2026-12-24",
+    "vibe": {
+      "date": "2026-12-25",
       "count": 1
     },
-    "vibe": {
-      "date": "2026-12-24",
+    "learn": {
+      "date": "2026-12-25",
       "count": 1
     }
   }
