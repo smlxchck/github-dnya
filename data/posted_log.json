@@ -313,5 +313,31 @@
     "rubric_label": "Нужна проверка",
     "status": "skipped",
     "draft": "draft_2026-12-23_ChipCell.md"
+  },
+  {
+    "date": "2026-12-24",
+    "full_name": "vunokfertoas/codex-jailbreak",
+    "rubric_label": "Разобраться и повторить",
+    "status": "posted",
+    "draft": "draft_2026-12-24_codex-jailbreak.md",
+    "slot": "19:00",
+    "posted_at": "2026-12-24T20:30:17+03:00",
+    "message_id": 23,
+    "url": "https://t.me/github_dnya/23"
+  },
+  {
+    "date": "2026-12-24",
+    "full_name": "Taichu-AI/ZDTaichu5.1-4B",
+    "rubric_label": "Для вайб-кодеров",
+    "status": "skipped",
+    "draft": "draft_2026-12-24_ZDTaichu5.1-4B.md"
+  },
+  {
+    "date": "2026-12-24",
+    "full_name": "Sujalx77/Rustyrar",
+    "rubric_label": "Попробуй без кода",
+    "status": "approved",
+    "draft": "draft_2026-12-24_Rustyrar.md",
+    "slot": "09:00"
   }
 ]
