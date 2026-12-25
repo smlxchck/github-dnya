@@ -350,9 +350,12 @@
     "date": "2026-12-25",
     "full_name": "xllmApp/ai-model-access-guide",
     "rubric_label": "Разобраться и повторить",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-25_ai-model-access-guide.md",
-    "slot": "19:00"
+    "slot": "19:00",
+    "posted_at": "2026-12-25T20:18:49+03:00",
+    "message_id": 26,
+    "url": "https://t.me/github_dnya/26"
   },
   {
     "date": "2026-12-25",
@@ -368,5 +371,19 @@
     "rubric_label": "Для вайб-кодеров",
     "status": "skipped",
     "draft": "draft_2026-12-24_skyfall.md"
+  },
+  {
+    "date": "2026-12-25",
+    "full_name": "imetn/homelab-os",
+    "rubric_label": "Попробуй без кода",
+    "status": "skipped",
+    "draft": "draft_2026-12-25_homelab-os.md"
+  },
+  {
+    "date": "2026-12-25",
+    "full_name": "yetone/alma",
+    "rubric_label": "Для вайб-кодеров",
+    "status": "skipped",
+    "draft": "draft_2026-12-25_alma.md"
   }
 ]
