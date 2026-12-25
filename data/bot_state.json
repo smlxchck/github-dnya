@@ -39,16 +39,22 @@
     "draft_2026-12-24_codex-jailbreak.md",
     "draft_2026-12-24_skyfall.md",
     "draft_2026-12-24_webxtract.md",
-    "draft_2026-12-25_ai-model-access-guide.md"
+    "draft_2026-12-25_ai-model-access-guide.md",
+    "draft_2026-12-25_homelab-os.md",
+    "draft_2026-12-25_alma.md"
   ],
   "refill": {
     "vibe": {
       "date": "2026-12-25",
-      "count": 1
+      "count": 2
     },
     "learn": {
       "date": "2026-12-25",
       "count": 2
+    },
+    "no_code": {
+      "date": "2026-12-25",
+      "count": 1
     }
   }
 }
