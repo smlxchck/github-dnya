@@ -336,8 +336,34 @@
     "date": "2026-12-24",
     "full_name": "Sujalx77/Rustyrar",
     "rubric_label": "Попробуй без кода",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-24_Rustyrar.md",
-    "slot": "09:00"
+    "slot": "09:00",
+    "posted_at": "2026-12-25T09:24:06+03:00",
+    "message_id": 24,
+    "url": "https://t.me/github_dnya/24"
+  },
+  {
+    "date": "2026-12-25",
+    "full_name": "xllmApp/ai-model-access-guide",
+    "rubric_label": "Разобраться и повторить",
+    "status": "approved",
+    "draft": "draft_2026-12-25_ai-model-access-guide.md",
+    "slot": "19:00"
+  },
+  {
+    "date": "2026-12-25",
+    "full_name": "taehnkim/webxtract",
+    "rubric_label": "Нужна проверка",
+    "status": "approved",
+    "draft": "draft_2026-12-24_webxtract.md",
+    "slot": ""
+  },
+  {
+    "date": "2026-12-25",
+    "full_name": "PycKamil/skyfall",
+    "rubric_label": "Для вайб-кодеров",
+    "status": "skipped",
+    "draft": "draft_2026-12-24_skyfall.md"
   }
 ]
