@@ -296,9 +296,12 @@
     "date": "2026-12-24",
     "full_name": "izulin/thinmatmul",
     "rubric_label": "Нужна проверка",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-23_thinmatmul.md",
-    "slot": ""
+    "slot": "",
+    "posted_at": "2026-12-25T18:16:29+03:00",
+    "message_id": 25,
+    "url": "https://t.me/github_dnya/25"
   },
   {
     "date": "2026-12-24",
