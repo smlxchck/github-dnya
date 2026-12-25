@@ -41,19 +41,22 @@
     "draft_2026-12-24_webxtract.md",
     "draft_2026-12-25_ai-model-access-guide.md",
     "draft_2026-12-25_homelab-os.md",
-    "draft_2026-12-25_alma.md"
+    "draft_2026-12-25_alma.md",
+    "draft_2026-12-25_Lossless-Scaling-Desktop.md",
+    "draft_2026-12-25_uncensored-ai-photo-video-generators.md",
+    "draft_2026-12-25_smooth.md"
   ],
   "refill": {
+    "no_code": {
+      "date": "2026-12-26",
+      "count": 1
+    },
     "vibe": {
-      "date": "2026-12-25",
-      "count": 2
+      "date": "2026-12-26",
+      "count": 1
     },
     "learn": {
-      "date": "2026-12-25",
-      "count": 2
-    },
-    "no_code": {
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "count": 1
     }
   }
