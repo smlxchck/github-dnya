@@ -385,5 +385,39 @@
     "rubric_label": "Для вайб-кодеров",
     "status": "skipped",
     "draft": "draft_2026-12-25_alma.md"
+  },
+  {
+    "date": "2026-12-26",
+    "full_name": "Symbolia-Assurance/hybrid-cls-v2",
+    "rubric_label": "Нужна проверка",
+    "status": "approved",
+    "draft": "draft_2026-12-26_hybrid-cls-v2.md",
+    "slot": ""
+  },
+  {
+    "date": "2026-12-26",
+    "full_name": "fursonek/smooth",
+    "rubric_label": "Нужна проверка",
+    "status": "approved",
+    "draft": "draft_2026-12-25_smooth.md",
+    "slot": ""
+  },
+  {
+    "date": "2026-12-26",
+    "full_name": "graphviceroymodify/Lossless-Scaling-Desktop",
+    "rubric_label": "Попробуй без кода",
+    "status": "posted",
+    "draft": "draft_2026-12-25_Lossless-Scaling-Desktop.md",
+    "slot": "09:00",
+    "posted_at": "2026-12-26T10:31:30+03:00",
+    "message_id": 27,
+    "url": "https://t.me/github_dnya/27"
+  },
+  {
+    "date": "2026-12-26",
+    "full_name": "cvhris144/uncensored-ai-photo-video-generators",
+    "rubric_label": "Для вайб-кодеров",
+    "status": "skipped",
+    "draft": "draft_2026-12-25_uncensored-ai-photo-video-generators.md"
   }
 ]
