@@ -393,9 +393,12 @@
     "date": "2026-12-26",
     "full_name": "Symbolia-Assurance/hybrid-cls-v2",
     "rubric_label": "Нужна проверка",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-26_hybrid-cls-v2.md",
-    "slot": ""
+    "slot": "",
+    "posted_at": "2026-12-26T22:23:21+03:00",
+    "message_id": 29,
+    "url": "https://t.me/github_dnya/29"
   },
   {
     "date": "2026-12-26",
