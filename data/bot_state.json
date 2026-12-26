@@ -44,7 +44,8 @@
     "draft_2026-12-25_alma.md",
     "draft_2026-12-25_Lossless-Scaling-Desktop.md",
     "draft_2026-12-25_uncensored-ai-photo-video-generators.md",
-    "draft_2026-12-25_smooth.md"
+    "draft_2026-12-25_smooth.md",
+    "draft_2026-12-26_hybrid-cls-v2.md"
   ],
   "refill": {
     "no_code": {
@@ -57,7 +58,7 @@
     },
     "learn": {
       "date": "2026-12-26",
-      "count": 1
+      "count": 2
     }
   }
 }
