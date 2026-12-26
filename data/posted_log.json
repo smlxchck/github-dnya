@@ -361,9 +361,12 @@
     "date": "2026-12-25",
     "full_name": "taehnkim/webxtract",
     "rubric_label": "Нужна проверка",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-24_webxtract.md",
-    "slot": ""
+    "slot": "",
+    "posted_at": "2026-12-26T18:06:24+03:00",
+    "message_id": 28,
+    "url": "https://t.me/github_dnya/28"
   },
   {
     "date": "2026-12-25",
