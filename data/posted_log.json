@@ -451,9 +451,12 @@
     "date": "2026-12-27",
     "full_name": "anomalyco/bloodshot",
     "rubric_label": "Нужна проверка",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-26_bloodshot.md",
-    "slot": ""
+    "slot": "",
+    "posted_at": "2026-12-27T23:12:17+03:00",
+    "message_id": 32,
+    "url": "https://t.me/github_dnya/32"
   },
   {
     "date": "2026-12-27",
