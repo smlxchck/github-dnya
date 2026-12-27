@@ -51,14 +51,20 @@
     "draft_2026-12-26_bloodshot.md",
     "draft_2026-12-27_rob.md",
     "draft_2026-12-27_blood-browser.md",
-    "draft_2026-12-27_ftlc.md"
+    "draft_2026-12-27_ftlc.md",
+    "draft_2026-12-27_Lossless-Scaling-Desktop.md",
+    "draft_2026-12-27_talktofit-3d-exercises.md"
   ],
   "refill": {
     "learn": {
       "date": "2026-12-27",
-      "count": 2
+      "count": 3
     },
     "vibe": {
+      "date": "2026-12-27",
+      "count": 1
+    },
+    "no_code": {
       "date": "2026-12-27",
       "count": 1
     }
