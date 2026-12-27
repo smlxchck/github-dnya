@@ -465,5 +465,44 @@
     "status": "approved",
     "draft": "draft_2026-12-27_rob.md",
     "slot": ""
+  },
+  {
+    "date": "2026-12-27",
+    "full_name": "rysana-os/ftlc",
+    "rubric_label": "Нужна проверка",
+    "status": "approved",
+    "draft": "draft_2026-12-27_ftlc.md",
+    "slot": ""
+  },
+  {
+    "date": "2026-12-27",
+    "full_name": "context-dot-dev/blood-browser",
+    "rubric_label": "Для вайб-кодеров",
+    "status": "approved",
+    "draft": "draft_2026-12-27_blood-browser.md",
+    "slot": "14:00"
+  },
+  {
+    "date": "2026-12-27",
+    "full_name": "cihataykas/talktofit-3d-exercises",
+    "rubric_label": "Нужна проверка",
+    "status": "approved",
+    "draft": "draft_2026-12-27_talktofit-3d-exercises.md",
+    "slot": ""
+  },
+  {
+    "date": "2026-12-27",
+    "full_name": "cihataykas/talktofit-3d-exercises",
+    "rubric_label": "Нужна проверка",
+    "status": "skipped",
+    "draft": "draft_2026-12-27_talktofit-3d-exercises.md"
+  },
+  {
+    "date": "2026-12-27",
+    "full_name": "ThornMinister31/Lossless-Scaling-Desktop",
+    "rubric_label": "Попробуй без кода",
+    "status": "approved",
+    "draft": "draft_2026-12-27_Lossless-Scaling-Desktop.md",
+    "slot": "09:00"
   }
 ]
