@@ -48,20 +48,13 @@
     "draft_2026-12-26_hybrid-cls-v2.md",
     "draft_2026-12-26_Madify.md",
     "draft_2026-12-26_ai-image-video-generators-no-filter.md",
-    "draft_2026-12-26_bloodshot.md"
+    "draft_2026-12-26_bloodshot.md",
+    "draft_2026-12-27_rob.md"
   ],
   "refill": {
-    "no_code": {
-      "date": "2026-12-26",
-      "count": 2
-    },
-    "vibe": {
-      "date": "2026-12-26",
-      "count": 2
-    },
     "learn": {
-      "date": "2026-12-26",
-      "count": 3
+      "date": "2026-12-27",
+      "count": 1
     }
   }
 }
