@@ -433,9 +433,12 @@
     "date": "2026-12-27",
     "full_name": "madriztra/Madify",
     "rubric_label": "Попробуй без кода",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-26_Madify.md",
-    "slot": "09:00"
+    "slot": "09:00",
+    "posted_at": "2026-12-27T18:50:51+03:00",
+    "message_id": 31,
+    "url": "https://t.me/github_dnya/31"
   },
   {
     "date": "2026-12-27",
