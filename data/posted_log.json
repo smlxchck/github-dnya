@@ -404,9 +404,12 @@
     "date": "2026-12-26",
     "full_name": "fursonek/smooth",
     "rubric_label": "Нужна проверка",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-25_smooth.md",
-    "slot": ""
+    "slot": "",
+    "posted_at": "2026-12-27T11:57:49+03:00",
+    "message_id": 30,
+    "url": "https://t.me/github_dnya/30"
   },
   {
     "date": "2026-12-26",
@@ -425,5 +428,36 @@
     "rubric_label": "Для вайб-кодеров",
     "status": "skipped",
     "draft": "draft_2026-12-25_uncensored-ai-photo-video-generators.md"
+  },
+  {
+    "date": "2026-12-27",
+    "full_name": "madriztra/Madify",
+    "rubric_label": "Попробуй без кода",
+    "status": "approved",
+    "draft": "draft_2026-12-26_Madify.md",
+    "slot": "09:00"
+  },
+  {
+    "date": "2026-12-27",
+    "full_name": "arezoumarita2-spec/ai-image-video-generators-no-filter",
+    "rubric_label": "Для вайб-кодеров",
+    "status": "skipped",
+    "draft": "draft_2026-12-26_ai-image-video-generators-no-filter.md"
+  },
+  {
+    "date": "2026-12-27",
+    "full_name": "anomalyco/bloodshot",
+    "rubric_label": "Нужна проверка",
+    "status": "approved",
+    "draft": "draft_2026-12-26_bloodshot.md",
+    "slot": ""
+  },
+  {
+    "date": "2026-12-27",
+    "full_name": "jualatikah/rob",
+    "rubric_label": "Нужна проверка",
+    "status": "approved",
+    "draft": "draft_2026-12-27_rob.md",
+    "slot": ""
   }
 ]
