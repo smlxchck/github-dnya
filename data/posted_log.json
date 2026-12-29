@@ -462,9 +462,12 @@
     "date": "2026-12-27",
     "full_name": "jualatikah/rob",
     "rubric_label": "Нужна проверка",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-27_rob.md",
-    "slot": ""
+    "slot": "",
+    "posted_at": "2026-12-29T15:43:36+03:00",
+    "message_id": 35,
+    "url": "https://t.me/github_dnya/35"
   },
   {
     "date": "2026-12-27",
