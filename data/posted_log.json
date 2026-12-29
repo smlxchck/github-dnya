@@ -540,8 +540,11 @@
     "date": "2026-12-29",
     "full_name": "Arthuryadav/eventide-h3000-mkii",
     "rubric_label": "Разобраться и повторить",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-28_eventide-h3000-mkii.md",
-    "slot": "19:00"
+    "slot": "19:00",
+    "posted_at": "2026-12-29T23:30:06+03:00",
+    "message_id": 36,
+    "url": "https://t.me/github_dnya/36"
   }
 ]
