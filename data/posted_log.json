@@ -513,5 +513,35 @@
     "posted_at": "2026-12-29T09:00:37+03:00",
     "message_id": 34,
     "url": "https://t.me/github_dnya/34"
+  },
+  {
+    "date": "2026-12-29",
+    "full_name": "Lavenderbytreat/Lossless-Scaling-Desktop",
+    "rubric_label": "Попробуй без кода",
+    "status": "skipped",
+    "draft": "draft_2026-12-29_Lossless-Scaling-Desktop.md"
+  },
+  {
+    "date": "2026-12-29",
+    "full_name": "everettjf/PocketNT",
+    "rubric_label": "Нужна проверка",
+    "status": "approved",
+    "draft": "draft_2026-12-28_PocketNT.md",
+    "slot": ""
+  },
+  {
+    "date": "2026-12-29",
+    "full_name": "User-fpj/-NSFW-AI-Image-Video-Generator",
+    "rubric_label": "Для вайб-кодеров",
+    "status": "skipped",
+    "draft": "draft_2026-12-28_-NSFW-AI-Image-Video-Generator.md"
+  },
+  {
+    "date": "2026-12-29",
+    "full_name": "Arthuryadav/eventide-h3000-mkii",
+    "rubric_label": "Разобраться и повторить",
+    "status": "approved",
+    "draft": "draft_2026-12-28_eventide-h3000-mkii.md",
+    "slot": "19:00"
   }
 ]
