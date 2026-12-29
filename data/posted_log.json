@@ -504,8 +504,11 @@
     "date": "2026-12-27",
     "full_name": "ThornMinister31/Lossless-Scaling-Desktop",
     "rubric_label": "Попробуй без кода",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-27_Lossless-Scaling-Desktop.md",
-    "slot": "09:00"
+    "slot": "09:00",
+    "posted_at": "2026-12-29T09:00:37+03:00",
+    "message_id": 34,
+    "url": "https://t.me/github_dnya/34"
   }
 ]
