@@ -57,10 +57,16 @@
     "draft_2026-12-28_PocketNT.md",
     "draft_2026-12-28_-NSFW-AI-Image-Video-Generator.md",
     "draft_2026-12-28_eventide-h3000-mkii.md",
-    "draft_2026-12-29_Lossless-Scaling-Desktop.md"
+    "draft_2026-12-29_Lossless-Scaling-Desktop.md",
+    "draft_2026-12-29_tinydroid.md",
+    "draft_2026-12-29_LiteloaderCC.md"
   ],
   "refill": {
     "no_code": {
+      "date": "2026-12-29",
+      "count": 2
+    },
+    "vibe": {
       "date": "2026-12-29",
       "count": 1
     }
