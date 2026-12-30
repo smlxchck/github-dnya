@@ -546,5 +546,31 @@
     "posted_at": "2026-12-29T23:30:06+03:00",
     "message_id": 36,
     "url": "https://t.me/github_dnya/36"
+  },
+  {
+    "date": "2026-12-30",
+    "full_name": "zhinea/tinydroid",
+    "rubric_label": "Попробуй без кода",
+    "status": "posted",
+    "draft": "draft_2026-12-29_tinydroid.md",
+    "slot": "09:00",
+    "posted_at": "2026-12-30T10:12:18+03:00",
+    "message_id": 37,
+    "url": "https://t.me/github_dnya/37"
+  },
+  {
+    "date": "2026-12-30",
+    "full_name": "LiteLoaderCC/LiteloaderCC",
+    "rubric_label": "Для вайб-кодеров",
+    "status": "skipped",
+    "draft": "draft_2026-12-29_LiteloaderCC.md"
+  },
+  {
+    "date": "2026-12-30",
+    "full_name": "SenmuuuuW/dsh-Grind",
+    "rubric_label": "Разобраться и повторить",
+    "status": "approved",
+    "draft": "draft_2026-12-30_dsh-Grind.md",
+    "slot": "19:00"
   }
 ]
