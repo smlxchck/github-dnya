@@ -60,10 +60,20 @@
     "draft_2026-12-29_Lossless-Scaling-Desktop.md",
     "draft_2026-12-29_tinydroid.md",
     "draft_2026-12-29_LiteloaderCC.md",
-    "draft_2026-12-30_dsh-Grind.md"
+    "draft_2026-12-30_dsh-Grind.md",
+    "draft_2026-12-30_Droidmony.md",
+    "draft_2026-12-30_gflow4ai.md"
   ],
   "refill": {
     "learn": {
+      "date": "2026-12-30",
+      "count": 1
+    },
+    "no_code": {
+      "date": "2026-12-30",
+      "count": 1
+    },
+    "vibe": {
       "date": "2026-12-30",
       "count": 1
     }
