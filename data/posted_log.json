@@ -473,9 +473,12 @@
     "date": "2026-12-27",
     "full_name": "rysana-os/ftlc",
     "rubric_label": "Нужна проверка",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-27_ftlc.md",
-    "slot": ""
+    "slot": "",
+    "posted_at": "2026-12-31T12:50:30+03:00",
+    "message_id": 39,
+    "url": "https://t.me/github_dnya/39"
   },
   {
     "date": "2026-12-27",
