@@ -572,8 +572,11 @@
     "date": "2026-12-30",
     "full_name": "SenmuuuuW/dsh-Grind",
     "rubric_label": "Разобраться и повторить",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-30_dsh-Grind.md",
-    "slot": "19:00"
+    "slot": "19:00",
+    "posted_at": "2026-12-31T20:33:33+03:00",
+    "message_id": 40,
+    "url": "https://t.me/github_dnya/40"
   }
 ]
