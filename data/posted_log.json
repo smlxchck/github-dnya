@@ -495,9 +495,12 @@
     "date": "2026-12-27",
     "full_name": "cihataykas/talktofit-3d-exercises",
     "rubric_label": "Нужна проверка",
-    "status": "approved",
+    "status": "posted",
     "draft": "draft_2026-12-27_talktofit-3d-exercises.md",
-    "slot": ""
+    "slot": "",
+    "posted_at": "2027-01-01T14:24:01+03:00",
+    "message_id": 41,
+    "url": "https://t.me/github_dnya/41"
   },
   {
     "date": "2026-12-27",
