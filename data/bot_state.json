@@ -65,10 +65,5 @@
     "draft_2026-12-30_gflow4ai.md",
     "draft_2027-01-01_Anime-Character-AI-Guide.md"
   ],
-  "refill": {
-    "learn": {
-      "date": "2027-01-01",
-      "count": 1
-    }
-  }
+  "refill": {}
 }
